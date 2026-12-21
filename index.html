@@ -1464,6 +1464,13 @@
   .ach-grid .ach.worn small { color:var(--caramel); font-weight:700; }
   .ms-tip { margin:-4px 0 10px; color:var(--foam); font-size:13px; }
   @media (prefers-reduced-motion:reduce){ .ann-bar { animation:none; } }
+
+  /* ---- helpers: games they didn't add stay locked ---- */
+  .games-canvas.admin .game-card.locked { outline:none; touch-action:auto; }
+  .games-canvas.admin .game-card.locked:hover .badge.plays { display:flex; }
+  .dd-helper { padding:4px 0; }
+  /* the menu got long: it scrolls instead of running off the screen */
+  .dropdown.open { max-height:calc(100vh - 64px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
 </style>
 </head>
 <body>
@@ -1751,6 +1758,16 @@
       <p class="hub-err" id="anMsg"></p>
       <div class="hub-actions"><button type="button" class="gp-btn danger" id="anRemove" style="margin-right:auto">Take it down</button><button type="button" class="gp-btn" id="anCancel">Cancel</button><button type="submit" class="gp-btn primary">Post</button></div>
     </form>
+  </div>
+
+  <!-- ADMIN: helpers -->
+  <div class="hub-modal" id="hpModal" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
+    <div class="hub-card wide"><h2 id="hpTitle">Helpers</h2>
+      <p>Helpers can add games, and move, edit or delete only the games they added. They can't touch your games, layouts, sales or settings. They play their own games for free.</p>
+      <form class="fr-add" id="hpForm"><input type="email" id="hpEmail" placeholder="friend@gmail.com" aria-label="Helper's Google email" autocomplete="off" style="text-transform:none;letter-spacing:0"><button class="gp-btn primary">Add helper</button></form>
+      <p class="hub-err" id="hpMsg"></p>
+      <div id="hpList"></div>
+      <div class="hub-actions"><button class="gp-btn primary" id="hpClose">Close</button></div></div>
   </div>
 
   <!-- daily wheel -->
@@ -3134,7 +3151,7 @@ const HUB_CONFIG = {
         if (file) {
           const oldPath = meta.path;
           const path = 'games/' + id + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]+/g, '_');
-          const task = S.uploadBytesResumable(S.ref(st, path), file, { contentType: out.type === 'zip' ? 'application/zip' : 'text/html' });
+          const task = S.uploadBytesResumable(S.ref(st, path), file, { contentType: out.type === 'zip' ? 'application/zip' : 'text/html', customMetadata: { owner: (fb && fb.auth.currentUser && fb.auth.currentUser.uid) || '' } });
           await new Promise((ok, no) => task.on('state_changed', s => onPct && onPct(s.bytesTransferred / s.totalBytes), no, ok));
           out.path = path; out.url = await S.getDownloadURL(task.snapshot.ref);
           if (oldPath && oldPath !== path) S.deleteObject(S.ref(st, oldPath)).catch(() => {});
@@ -3426,6 +3443,10 @@ const HUB_CONFIG = {
   }
 
   /* =================== game page =================== */
+  let isHelper = false; // a friend you trust: can add games and change only the ones they added
+  const isStaff = () => isAdmin || isHelper;
+  const myUid = () => FB_ON ? ((fb && fb.auth.currentUser && fb.auth.currentUser.uid) || '') : ((currentProfile && currentProfile.email) || '').toLowerCase();
+  const canEdit = g => !!g && (isAdmin || (isHelper && !!g.owner && g.owner === myUid()));
   let games = [], isAdmin = false, cur = null, curStart = '', curHtml = null, loadToken = 0, tab = null;
   let view = $('gpView'); const cover = $('gpCover');
   // swap in a brand-new frame instead of navigating the old one, so the browser's Back button never steps through game pages
@@ -3441,7 +3462,7 @@ const HUB_CONFIG = {
   const coverMsg = (title, txt, showPlay, spin, noteTxt) => { $('gpCoverTitle').textContent = title; $('gpCoverText').textContent = txt || ''; $('gpBigPlay').hidden = !showPlay; $('gpSpin').hidden = !spin; $('gpTabPlay').hidden = true; $('gpLandNote').textContent = noteTxt || ''; cover.hidden = false; Card.wake(); };
   const landText = g => (g.desc || '').trim() || 'Press Play to start.';
   const fmtSize = g => g.type === 'link' ? 'Link game · 0 MB' : g.size ? (g.size >= 1e9 ? (g.size / 1e9).toFixed(2) + ' GB' : g.size >= 1e6 ? (g.size / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(g.size / 1e3)) + ' KB') : '';
-  const landNote = g => [isGotd(g) ? 'Game of the day: 2× coins' : '', g.cost > 0 && !isAdmin ? 'Paid ' + gameCost(g).toLocaleString() + ' coins' : '', g.intro ? 'The C-L-O-C-K Studios intro plays first' : '', 'Earn ' + HUB_CONFIG.coinsPerMinute * (isGotd(g) ? 2 : 1) + ' coins a minute while you play'].filter(Boolean).join(' · ');
+  const landNote = g => [isGotd(g) ? 'Game of the day: 2× coins' : '', g.cost > 0 && !canEdit(g) ? 'Paid ' + gameCost(g).toLocaleString() + ' coins' : '', g.intro ? 'The C-L-O-C-K Studios intro plays first' : '', 'Earn ' + HUB_CONFIG.coinsPerMinute * (isGotd(g) ? 2 : 1) + ' coins a minute while you play'].filter(Boolean).join(' · ');
   // games marked "new tab only": explain, point an arrow at the new-tab button
   function tabOnlyCover() {
     coverMsg(cur.name, 'This game only works in an about:blank page. Click the button to open it in a new tab.', false, false, landNote(cur));
@@ -3827,7 +3848,7 @@ const HUB_CONFIG = {
     const p0 = currentProfile;
     if (p0 && (p0.hubPerma || (p0.hubBanUntil && p0.hubBanUntil > Date.now()))) { checkReload(g); return; } // shows the ban message
     let paid = 0;
-    if (g.cost > 0 && gameCost(g) > 0 && !isAdmin) { paid = await askToPay(g); if (!paid) return; }
+    if (g.cost > 0 && gameCost(g) > 0 && !canEdit(g)) { paid = await askToPay(g); if (!paid) return; }
     if (!checkReload(g)) { if (paid) { currentProfile.coins += paid; syncCoinDisplays(); persistProfile(); } return; }
     Usage.count(g);
     paidFor = paid ? { id: g.id, amount: paid } : null;
@@ -3845,8 +3866,8 @@ const HUB_CONFIG = {
     const d = $('gpDesc'), c = $('gpControls');
     d.textContent = g.desc || 'No description yet.'; d.classList.toggle('muted', !g.desc);
     c.textContent = g.controls || 'No controls listed yet.'; c.classList.toggle('muted', !g.controls);
-    $('gpAdmin').hidden = !isAdmin;
-    $('gamePage').classList.add('open'); document.body.style.overflow = 'hidden';
+    $('gpAdmin').hidden = !canEdit(g);
+    $('gamePage').classList.add('open'); document.body.style.overflow = 'hidden'; Music.duck(true);
     try { if (!(history.state && history.state.hubGame)) history.pushState({ hubGame: g.id }, ''); } catch (e) {}
     $('gamePage').scrollTop = 0;
     Coins.resetSession(); introPlayed = false;
@@ -3869,7 +3890,7 @@ const HUB_CONFIG = {
     if (fromHistory !== true) { try { if (history.state && history.state.hubGame) { history.back(); return; } } catch (e) {} }
     loadToken++; Coins.stop(true); closeTab(); stopFrame(); resetEngine();
     exitFs();
-    $('gamePage').classList.remove('open'); document.body.style.overflow = '';
+    $('gamePage').classList.remove('open'); document.body.style.overflow = ''; Music.duck(false);
     if ($('gamesSection').classList.contains('show')) renderGrid(); // fresh play counts, recent row
     Card.sleep();
     cur = null;
@@ -4066,11 +4087,11 @@ const HUB_CONFIG = {
     if (small()) { canvas.style.height = ''; return; }
     const W = canvas.clientWidth; let bottom = 0;
     for (const g of games) if (g._L) bottom = Math.max(bottom, (g._L.y + g._L.h) * W);
-    canvas.style.height = Math.max(window.innerHeight - 150, bottom + (isAdmin ? Math.max(700, window.innerHeight) : 60)) + 'px'; // admin gets a screen of empty space to keep adding games
+    canvas.style.height = Math.max(window.innerHeight - 150, bottom + (isStaff() ? Math.max(700, window.innerHeight) : 60)) + 'px'; // admin gets a screen of empty space to keep adding games
   }
   function renderGrid() {
     canvas.querySelectorAll('.game-card, .games-empty').forEach(n => n.remove());
-    canvas.classList.toggle('admin', isAdmin); paintBoard(); Controls.paint(); Controls.place();
+    canvas.classList.toggle('admin', isStaff()); paintBoard(); Controls.paint(); Controls.place();
     canvas.classList.toggle('flow', small());
     let auto = 0;
     for (const g of games) {
@@ -4081,17 +4102,18 @@ const HUB_CONFIG = {
       card.innerHTML = '<div class="game-name">' + esc(g.name) + '</div><div class="game-pic">' +
         (g.thumb ? '<img src="' + esc(g.thumb) + '" alt="" loading="lazy" draggable="false">' : '<span class="no-pic">' + esc((g.name || '?').charAt(0).toUpperCase()) + '</span>') +
         (g.cost > 0 ? (gameSale(g) ? '<span class="price-tag sale"><span class="coin-dot">$</span><s>' + Number(g.cost).toLocaleString() + '</s>' + gameCost(g).toLocaleString() + '</span>' : '<span class="price-tag"><span class="coin-dot">$</span>' + Number(g.cost).toLocaleString() + '</span>') : '') + badgesHtml(g) + '</div>' +
-        (isAdmin ? '<span class="card-edit" role="button" tabindex="0" title="Edit this game">Edit</span>' + ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'].map(d => '<span class="rh" data-d="' + d + '" title="Drag to resize"></span>').join('') : '');
+        (canEdit(g) ? '<span class="card-edit" role="button" tabindex="0" title="Edit this game">Edit</span>' + ['nw', 'n', 'ne', 'w', 'e', 'sw', 's', 'se'].map(d => '<span class="rh" data-d="' + d + '" title="Drag to resize"></span>').join('') : '');
       card.setAttribute('aria-label', 'Play ' + g.name); card.__g = g; if (isGotd(g)) card.classList.add('gotd');
       if (!small()) place(card, g._L);
-      if (isAdmin) {
+      if (isStaff() && !canEdit(g)) card.classList.add('locked'); // a helper can't move or change games they didn't add
+      if (canEdit(g)) {
         hookEdit(card, g);
         const eb = card.querySelector('.card-edit');
         eb.addEventListener('pointerdown', e => e.stopPropagation());
         eb.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); openEditor(g); });
         eb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); openEditor(g); } });
       } else card.addEventListener('click', () => openGame(g));
-      card.addEventListener('keydown', e => { if (isAdmin && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGame(g); } });
+      card.addEventListener('keydown', e => { if (canEdit(g) && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGame(g); } });
       canvas.appendChild(card);
     }
     fitHeight(); renderCats(); renderStrips(); runSearch(); Controls.place();
@@ -4112,7 +4134,7 @@ const HUB_CONFIG = {
       card.setPointerCapture(e.pointerId);
       const findTarget = (cx, cy) => {
         for (const c of canvas.querySelectorAll('.game-card')) {
-          if (c === card) continue;
+          if (c === card || c.classList.contains('locked')) continue;
           const r = c.getBoundingClientRect(), ix = r.width * 0.2, iy = r.height * 0.2;
           if (cx > r.left + ix && cx < r.right - ix && cy > r.top + iy && cy < r.bottom - iy) return c;
         }
@@ -4161,7 +4183,7 @@ const HUB_CONFIG = {
     return { x: snap(Math.max(0, Math.min(1 - DEF_W, (e.clientX - r.left) / W - DEF_W / 2))), y: snap(Math.max(0, (e.clientY - r.top) / W - h / 2)), w: DEF_W, h };
   }
   function showGhost(e, file) {
-    if (!isAdmin || small()) return hideGhost();
+    if (!isStaff() || small()) return hideGhost();
     const L = spotAt(e); place(ghost, L);
     ghost.classList.add('show'); ghost.classList.toggle('file', !!file);
   }
@@ -4173,7 +4195,7 @@ const HUB_CONFIG = {
     const items = [...(dt.items || [])].filter(i => i.kind === 'file');
     return !items.length || items.some(i => !i.type || GAME_TYPES.test(i.type));
   }
-  const hubOn = () => isAdmin && $('gamesSection').classList.contains('show') && !$('gamePage').classList.contains('open') && !$('editModal').classList.contains('open') && !small();
+  const hubOn = () => isStaff() && $('gamesSection').classList.contains('show') && !$('gamePage').classList.contains('open') && !$('editModal').classList.contains('open') && !small();
   let ghostTimer = null;
   document.addEventListener('dragover', e => {
     if (!hubOn() || !gameDrag(e)) return;
@@ -4181,7 +4203,7 @@ const HUB_CONFIG = {
     showGhost(e);
     clearTimeout(ghostTimer); ghostTimer = setTimeout(hideGhost, 250); // hides when the drag leaves the window
   });
-  const edOpenDrop = e => isAdmin && $('editModal').classList.contains('open') && gameDrag(e) && !e.target.closest('#edDrop, #edThumbPrev');
+  const edOpenDrop = e => isStaff() && $('editModal').classList.contains('open') && gameDrag(e) && !e.target.closest('#edDrop, #edThumbPrev');
   document.addEventListener('dragover', e => { if (edOpenDrop(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
   document.addEventListener('drop', e => {
     if (!edOpenDrop(e)) return;
@@ -4228,7 +4250,7 @@ const HUB_CONFIG = {
   }
   let adding = false; const quickWaiting = [], failedAll = []; let doneAll = 0, skippedAll = 0;
   async function quickAdd(files, start) {
-    if (!isAdmin) return;
+    if (!isStaff()) return;
     if (adding) { quickWaiting.push({ files, start }); note('Got it. These will be added after the ones in progress.'); return; }
     const ok = files.filter(f => /\.(zip|html?)$/i.test(f.name)); let skipped = files.length - ok.length;
     if (!ok.length) { note('Only .zip or .html files can be dropped in as games.'); return; }
@@ -4244,7 +4266,7 @@ const HUB_CONFIG = {
       let err = null;
       for (let tries = 0; tries < 2; tries++) { // one automatic retry if the upload hiccups
         try {
-          await Games.save({ name, cat: '', cost: 0, intro: false, tabOnly: false, by: '', desc: '', controls: '', layout: L }, f,
+          await Games.save({ name, owner: myUid(), cat: '', cost: 0, intro: false, tabOnly: false, by: '', desc: '', controls: '', layout: L }, f,
             p => note(head + name + ' · ' + Math.round(p * 100) + '%' + (tries ? ' (trying again)' : '')));
           err = null; break;
         } catch (e) { err = e; if (e.code === 'storage/unauthorized' || e.code === 'permission-denied') break; }
@@ -4450,6 +4472,7 @@ const HUB_CONFIG = {
   const ddName = t => { const n = document.getElementById('ddLayoutName'); if (n) n.textContent = t; };
   const paintUndo = () => { const u = document.getElementById('ddUndo'); if (u) u.disabled = !undoStack.length; };
   function paintBoard() {
+    paintHelperBox();
     if (!isAdmin) { if (ddBox) ddBox.hidden = true; return; }
     if (!ddBox) {
       ddBox = document.createElement('div'); ddBox.className = 'dd-admin'; ddBox.id = 'ddAdmin';
@@ -4461,6 +4484,7 @@ const HUB_CONFIG = {
         '<button type="button" class="dropdown-item" id="ddSiteStats">Site stats</button>' +
         '<button type="button" class="dropdown-item" id="ddAllChats">All chats</button>' +
         '<button type="button" class="dropdown-item" id="ddAnnounce">Announcement</button>' +
+        '<button type="button" class="dropdown-item" id="ddHelpers">Helpers</button>' +
         '<button type="button" class="dropdown-item" id="ddRequests">Game requests<span class="dd-count" id="ddRqCount" hidden>0</span></button>' +
         '<button type="button" class="dropdown-item" id="ddReports">Reports<span class="dd-count" id="ddRpCount" hidden>0</span></button>' +
         '<button type="button" class="dropdown-item" id="ddAppeals">Bans &amp; appeals<span class="ap-count" id="ddApCount" hidden>0</span></button>' +
@@ -4478,6 +4502,7 @@ const HUB_CONFIG = {
         try { await Usage.setSettings({ limitOn: !s.limitOn }); } catch (err) { note('Could not change the limit: ' + err.message); }
         paintLimit();
       });
+      ddBox.querySelector('#ddHelpers').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Helpers.edit(); });
       ddBox.querySelector('#ddAnnounce').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Announce.edit(); });
       ddBox.querySelector('#ddAllChats').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); openAllChats(); });
       ddBox.querySelector('#ddSiteStats').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); openSiteStats(); });
@@ -4514,13 +4539,13 @@ const HUB_CONFIG = {
   }
   function setThumbPrev(src) { $('edThumbPrev').innerHTML = src ? '<img src="' + esc(src) + '" alt="">' : 'click or drop'; }
   function openEditor(g, file) {
-    if (!isAdmin) return;
+    if (!isStaff() || (g && !canEdit(g))) return;
     edGame = g; edFile = null; edThumb = undefined;
     $('edTitle').textContent = g ? 'Edit game' : 'Add a game';
     $('edSub').textContent = g ? 'Change the details, or drop a new file / paste a new link to replace the game.' : 'Drop a .zip or .html file or paste a game link, then fill in the details.';
     $('edCost').value = g && g.cost ? g.cost : 0; $('edCat').value = g && g.cat ? g.cat : '';
     const gs = g && salesMap['game:' + g.id];
-    $('edSaleBox').hidden = !g; $('edSalePct').value = gs ? gs.pct : ''; $('edSaleUntil').value = gs && gs.until ? new Date(gs.until - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    $('edSaleBox').hidden = !g || !isAdmin; // sales are the owner's call $('edSalePct').value = gs ? gs.pct : ''; $('edSaleUntil').value = gs && gs.until ? new Date(gs.until - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
     $('edLink').value = g && g.type === 'link' ? g.link || '' : '';
     $('edIntro').checked = !!(g && g.intro); $('edTabOnly').checked = !!(g && g.tabOnly);
     $('edName').value = g ? g.name : ''; $('edBy').value = g ? g.by || '' : ''; $('edDesc').value = g ? g.desc || '' : ''; $('edControls').value = g ? g.controls || '' : '';
@@ -4562,7 +4587,7 @@ const HUB_CONFIG = {
   }
   $('edCancel').addEventListener('click', closeEditor);
   $('edDelete').addEventListener('click', async () => {
-    const g = edGame; if (!g || !isAdmin) return;
+    const g = edGame; if (!g || !canEdit(g)) return;
     if (!confirm('Delete "' + g.name + '" for everyone? This can\'t be undone.')) return;
     closeEditor();
     if (cur && cur.id === g.id) closeGame();
@@ -4581,12 +4606,13 @@ const HUB_CONFIG = {
     const meta = { ...(edGame || {}), link: edFile ? '' : (link || (edGame && edGame.link) || ''), name, cat: $('edCat').value, cost: Math.max(0, Math.floor(Number($('edCost').value) || 0)), intro: $('edIntro').checked, tabOnly: $('edTabOnly').checked, by: $('edBy').value.trim(), desc: $('edDesc').value.trim(), controls: $('edControls').value.trim() };
     if (edThumb !== undefined) meta.thumb = edThumb || '';
     delete meta._L;
+    if (!edGame) meta.owner = myUid();
     if (!edGame) meta.layout = pendingSpot || { x: 0, y: games.reduce((m, x) => Math.max(m, x._L ? x._L.y + x._L.h + 0.03 : 0), 0), w: 0.3, h: snap(0.3 * 462 / 457) };
     $('edSave').disabled = true; edErr('');
     const bar = $('edProg'); bar.style.display = edFile ? 'block' : 'none';
     try {
       const saved = await Games.save(meta, edFile, p => { bar.firstElementChild.style.width = Math.round(p * 100) + '%'; $('edSave').textContent = 'Uploading ' + Math.round(p * 100) + '%'; });
-      if (edGame) { // sale on this game (stored with the site settings)
+      if (edGame && isAdmin) { // sale on this game (stored with the site settings)
         const pct = Math.max(0, Math.min(95, Math.round(Number($('edSalePct').value) || 0))), until = $('edSaleUntil').value ? new Date($('edSaleUntil').value).getTime() : 0;
         const old = salesMap['game:' + saved.id];
         if ((old ? old.pct : 0) !== pct || (old ? old.until || 0 : 0) !== until) { try { await saveSale('game:' + saved.id, pct, until); } catch (e) { note('Could not save the sale: ' + e.message); } }
@@ -4601,7 +4627,7 @@ const HUB_CONFIG = {
   });
   $('gpEdit').addEventListener('click', () => cur && openEditor(cur));
   $('gpDelete').addEventListener('click', async () => {
-    if (!cur || !isAdmin) return;
+    if (!cur || !canEdit(cur)) return;
     if (!confirm('Delete "' + cur.name + '" for everyone? This can\'t be undone.')) return;
     const g = cur; closeGame();
     try { await Games.remove(g); } catch (e) { note('Could not delete: ' + e.message); }
@@ -4652,6 +4678,8 @@ const HUB_CONFIG = {
   function onSignedIn(profile) {
     const email = (profile && profile.email || '').toLowerCase();
     isAdmin = FB_ON ? !!(fb && fb.auth.currentUser && fb.auth.currentUser.emailVerified && email === ADMIN) : email === ADMIN;
+    isHelper = false;
+    if (!isAdmin) Helpers.list().then(l => { const v = FB_ON ? !!(fb && fb.auth.currentUser && fb.auth.currentUser.emailVerified) : true; isHelper = v && l.includes(email); if (isHelper) renderGrid(); paintHelperBox(); }).catch(() => {});
     $('gamesSection').classList.add('show');
     dailyBonus(); ensureLbItem(); Controls.load(); loadSales().then(() => renderGrid()); paintWheelBtn(); paintFriendBadge(); Bell.paint(); Gifts.claim(); Announce.load();
     if (!window.__giftPoll) window.__giftPoll = setInterval(() => { if (currentProfile && !document.hidden) { Gifts.claim(); paintFriendBadge(); Announce.load(); } }, 60000);
@@ -4659,7 +4687,7 @@ const HUB_CONFIG = {
     loadGames();
   }
   async function onSignOut() {
-    closeGame(); isAdmin = false; $('gamesSection').classList.remove('show'); paintBoard();
+    closeGame(); isAdmin = false; isHelper = false; paintHelperBox(); $('gamesSection').classList.remove('show'); paintBoard();
     $('bellBtn').hidden = true; $('bellPop').hidden = true; $('wheelBtn').hidden = true; $('annBar').hidden = true;
     if (FB_ON) { try { const { auth, A } = await fbInit(); await A.signOut(auth); } catch (e) {} }
   }
@@ -5543,7 +5571,7 @@ const HUB_CONFIG = {
       const seen = currentProfile.gamesSeenAt;
       const newest = games.reduce((m, g) => Math.max(m, g.createdAt || 0), 0);
       if (!seen || isAdmin) { if (seen !== Math.max(Date.now(), newest)) { currentProfile.gamesSeenAt = Math.max(Date.now(), newest); persistProfile(); } return; } // first visit, or the admin who adds them: no notes
-      const fresh = games.filter(g => (g.createdAt || 0) > seen).sort((a, b) => a.createdAt - b.createdAt);
+      const fresh = games.filter(g => (g.createdAt || 0) > seen && g.owner !== myUid()).sort((a, b) => a.createdAt - b.createdAt);
       if (!fresh.length) return;
       currentProfile.gamesSeenAt = newest;
       fresh.slice(-5).forEach(g => add({ kind: 'game', gid: g.id, text: 'New game: ' + g.name }));
@@ -5672,7 +5700,7 @@ const HUB_CONFIG = {
       st.textContent =
         'html,body{' + d(an, 2, 'auto') + '}' +
         ':is(a,button,[role=button],label,select,summary,[onclick],.game-card,.mini-card,.item-card,.tab-list>*,.lb-list li[data-id],.bell-item,.cat-chip,.round-btn,.fav-toggle,.bar-btn,.pill,input[type=checkbox],input[type=radio],input[type=file],' + X + '){' + d(sgg, 16, 'pointer') + '}' +
-        ':is(.games-canvas.admin .game-card,.ctl-grip,.card3d,#gamesSection.admin-icons .free-icon,.hub-bar.admin .round-btn,.hub-bar.admin .fav-toggle,' + X + '){' + d(sg, 16, 'grab') + '}' +
+        ':is(.games-canvas.admin .game-card:not(.locked),.ctl-grip,.card3d,#gamesSection.admin-icons .free-icon,.hub-bar.admin .round-btn,.hub-bar.admin .fav-toggle,' + X + '){' + d(sg, 16, 'grab') + '}' +
         ':is(.games-canvas.admin .game-card.moving,.hub-bar.moving .ctl-grip,.card3d.dragging,.icon-moving,' + X + '){' + d(sg, 16, 'grabbing') + '}' +
         ':is(.rh[data-d=nw],.rh[data-d=se],' + X + '){cursor:nwse-resize}:is(.rh[data-d=ne],.rh[data-d=sw],' + X + '){cursor:nesw-resize}' +
         ':is(.rh[data-d=n],.rh[data-d=s],' + X + '){cursor:ns-resize}:is(.rh[data-d=e],.rh[data-d=w],' + X + '){cursor:ew-resize}' +
@@ -5730,6 +5758,153 @@ const HUB_CONFIG = {
     });
     $('anText').addEventListener('input', () => { $('anCount').textContent = $('anText').value.length + ' / 200'; });
     return { load, edit, paint };
+  })();
+  /* =================== helpers (admin picks friends who can add games) =================== */
+  const Helpers = (() => {
+    let cache = null;
+    async function list(fresh) {
+      if (cache && !fresh) return cache;
+      if (FB_ON) { const { db, F } = await fbInit(); const d = await F.getDoc(F.doc(db, 'settings', 'helpers')); cache = d.exists() ? (d.data().emails || []) : []; }
+      else { try { cache = JSON.parse(localStorage.getItem('hub-helpers') || '[]'); } catch (e) { cache = []; } }
+      return cache;
+    }
+    async function save(arr) {
+      arr = [...new Set(arr.map(x => x.trim().toLowerCase()).filter(Boolean))].slice(0, 20);
+      if (FB_ON) { const { db, F } = await fbInit(); await F.setDoc(F.doc(db, 'settings', 'helpers'), { emails: arr }); }
+      else localStorage.setItem('hub-helpers', JSON.stringify(arr));
+      cache = arr;
+    }
+    async function paint() {
+      const l = await list(true).catch(() => []);
+      $('hpList').innerHTML = l.length ? l.map(e => '<div class="fr-row"><b style="font:600 15px Inter,sans-serif">' + esc(e) + '</b><span class="fr-sub">helper</span><span class="fr-btns"><button class="gp-btn" data-rm="' + esc(e) + '">Remove</button></span></div>').join('') : '<p class="ap-empty">No helpers yet.</p>';
+    }
+    function edit() { $('hpMsg').textContent = ''; $('hpEmail').value = ''; $('hpModal').classList.add('open'); paint(); }
+    $('hpForm').addEventListener('submit', async e => {
+      e.preventDefault(); const v = $('hpEmail').value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $('hpMsg').textContent = 'Type their Google email.'; return; }
+      if (v === ADMIN) { $('hpMsg').textContent = 'That\'s you!'; return; }
+      try { await save([...(await list(true)), v]); $('hpEmail').value = ''; $('hpMsg').textContent = ''; paint(); } catch (err) { $('hpMsg').textContent = 'Could not save: ' + err.message; }
+    });
+    $('hpList').addEventListener('click', async e => {
+      const b = e.target.closest('[data-rm]'); if (!b) return;
+      if (!confirm('Remove ' + b.dataset.rm + ' as a helper? Games they added stay on the site.')) return;
+      try { await save((await list(true)).filter(x => x !== b.dataset.rm)); paint(); } catch (err) { alert('Could not save: ' + err.message); }
+    });
+    $('hpClose').addEventListener('click', () => $('hpModal').classList.remove('open'));
+    return { list, edit };
+  })();
+  // a helper's own little menu section
+  let hpBox = null;
+  function paintHelperBox() {
+    if (!isHelper || isAdmin) { if (hpBox) hpBox.hidden = true; return; }
+    if (!hpBox) {
+      hpBox = document.createElement('div'); hpBox.className = 'dd-admin dd-helper';
+      hpBox.innerHTML = '<p class="dd-admin-label">HELPER</p><button type="button" class="dropdown-item" id="hpAdd">+ Add game</button>' +
+        '<p class="dd-tip">Drop .zip or .html files on the games area (hold Shift to skip the editor). You can move, edit and delete the games you add.</p><div class="dropdown-divider"></div>';
+      const so = document.getElementById('signOutBtn'); so.parentNode.insertBefore(hpBox, so);
+      hpBox.querySelector('#hpAdd').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); openEditor(null); pendingSpot = null; });
+    }
+    hpBox.hidden = false;
+  }
+  /* =================== background music: cozy café lo-fi, made live in the browser (off until turned on) =================== */
+  const Music = (() => {
+    let ctx = null, master = null, warm = null, timer = 0, nextBar = 0, bar = 0, on = false, ducked = false, noiseBuf = null, crackle = null;
+    const BPM = 74, BEAT = 60 / BPM, BARLEN = BEAT * 4;
+    const mid = n => 440 * Math.pow(2, (n - 69) / 12);
+    // Fmaj9 · Em7 · Dm9 · Cmaj7 (then a little twist every other loop: Bbmaj7 · Am7)
+    const CHORDS = [[53, 57, 60, 64, 67], [52, 55, 59, 62], [50, 53, 57, 60, 64], [48, 52, 55, 59], [46, 50, 53, 57], [45, 48, 52, 55], [50, 53, 57, 60, 64], [48, 52, 55, 59, 62]];
+    const vol = () => { try { const v = Number(localStorage.getItem('hub-music-vol')); return isNaN(v) || localStorage.getItem('hub-music-vol') === null ? 0.5 : v; } catch (e) { return 0.5; } };
+    function setup() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0;
+      warm = ctx.createBiquadFilter(); warm.type = 'lowpass'; warm.frequency.value = 2600; warm.Q.value = 0.3;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
+      warm.connect(comp); comp.connect(master); master.connect(ctx.destination);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      // vinyl hiss + little pops
+      const vb = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate), vd = vb.getChannelData(0);
+      for (let i = 0; i < vd.length; i++) vd[i] = (Math.random() * 2 - 1) * 0.012 + (Math.random() < 0.00018 ? (Math.random() - .5) * 0.6 : 0);
+      crackle = ctx.createBufferSource(); crackle.buffer = vb; crackle.loop = true;
+      const cf = ctx.createBiquadFilter(); cf.type = 'bandpass'; cf.frequency.value = 3000; cf.Q.value = 0.6;
+      const cg = ctx.createGain(); cg.gain.value = 0.5; crackle.connect(cf); cf.connect(cg); cg.connect(warm); crackle.start();
+    }
+    function keys(t, notes, len) { // soft electric-piano chord
+      for (const n of notes) {
+        const f = mid(n), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+        o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f * 2; o2.detune.value = 4;
+        const g2 = ctx.createGain(); g2.gain.value = 0.18;
+        lp.type = 'lowpass'; lp.frequency.setValueAtTime(2200, t); lp.frequency.exponentialRampToValueAtTime(700, t + len);
+        const s = t + Math.random() * 0.03; // a tiny strum
+        g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.055, s + 0.02); g.gain.exponentialRampToValueAtTime(0.018, s + 0.8); g.gain.exponentialRampToValueAtTime(0.0005, s + len);
+        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp); lp.connect(warm);
+        o1.start(s); o2.start(s); o1.stop(s + len + 0.05); o2.stop(s + len + 0.05);
+      }
+    }
+    function bass(t, n, len) {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = mid(n - 12);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.16, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      o.connect(g); g.connect(warm); o.start(t); o.stop(t + len + 0.05);
+    }
+    function kick(t) {
+      const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+      g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.connect(g); g.connect(warm); o.start(t); o.stop(t + 0.4);
+    }
+    function noise(t, type, freq, gain, len) {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noiseBuf;
+      f.type = type; f.frequency.value = freq; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0008, t + len);
+      s.connect(f); f.connect(g); g.connect(warm); s.start(t, Math.random()); s.stop(t + len + 0.02);
+    }
+    function melody(t, chord) { // a few lazy notes on top, never the same twice
+      const pool = chord.map(n => n + 12).concat(chord.map(n => n + 24)).filter(n => n < 84);
+      for (let b = 0; b < 4; b++) {
+        if (Math.random() < 0.42) {
+          const n = pool[Math.floor(Math.random() * pool.length)], s = t + b * BEAT + (Math.random() < 0.5 ? 0 : BEAT / 2) + 0.06;
+          const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = mid(n);
+          g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(0.03, s + 0.015); g.gain.exponentialRampToValueAtTime(0.0005, s + 1.1);
+          o.connect(g); g.connect(warm); o.start(s); o.stop(s + 1.2);
+        }
+      }
+    }
+    function scheduleBar(t) {
+      const loop = Math.floor(bar / 4) % 2, chord = CHORDS[(bar % 4) + loop * 4]; bar++;
+      keys(t, chord, BARLEN * 0.98);
+      bass(t, chord[0], BEAT * 1.6); bass(t + BEAT * 2.5, chord[0] + (Math.random() < 0.3 ? 7 : 0), BEAT * 1.2);
+      const sw = BEAT * 0.08; // lazy swing
+      kick(t); kick(t + BEAT * 2.5); if (Math.random() < 0.4) kick(t + BEAT * 1.75);
+      noise(t + BEAT, 'bandpass', 1800, 0.07, 0.18); noise(t + BEAT * 3, 'bandpass', 1800, 0.07, 0.18);
+      for (let i = 0; i < 8; i++) noise(t + i * BEAT / 2 + (i % 2 ? sw : 0), 'highpass', 7000, i % 2 ? 0.018 : 0.03, 0.05);
+      if (bar > 2) melody(t, chord);
+    }
+    function tick() { while (nextBar < ctx.currentTime + 0.6) { scheduleBar(nextBar); nextBar += BARLEN; } }
+    function fadeTo(v, s) { if (!master) return; const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(v, t + s); }
+    const level = () => (ducked ? 0 : 0.9 * vol());
+    function start() {
+      if (!ctx) setup();
+      ctx.resume(); on = true;
+      if (!timer) { nextBar = ctx.currentTime + 0.1; timer = setInterval(tick, 150); tick(); }
+      fadeTo(level(), 1.5);
+    }
+    function stop() { on = false; if (!ctx) return; fadeTo(0, 0.6); setTimeout(() => { if (!on && timer) { clearInterval(timer); timer = 0; ctx.suspend(); } }, 700); }
+    function duck(v) { ducked = v; if (on) fadeTo(level(), v ? 0.5 : 1.5); } // quiet while a game is open
+    function setVol(v) { try { localStorage.setItem('hub-music-vol', String(v)); } catch (e) {} if (on) fadeTo(level(), 0.15); }
+    // Settings: Music on/off + volume
+    const panel = document.getElementById('settingsPanel');
+    if (panel) {
+      const r1 = document.createElement('label'); r1.className = 'settings-row';
+      r1.innerHTML = '<span>Music</span><span class="switch"><input type="checkbox" id="musicToggle"><span class="slider"></span></span>';
+      const r2 = document.createElement('label'); r2.className = 'settings-row';
+      r2.innerHTML = '<span>Music volume</span><input type="range" id="musicVol" min="0" max="1" step="0.05" aria-label="Music volume">';
+      panel.appendChild(r1); panel.appendChild(r2);
+      const tg = r1.querySelector('input'), vr = r2.querySelector('input'); vr.value = vol();
+      [r1, r2].forEach(r => ['pointerdown', 'click'].forEach(ev => r.addEventListener(ev, e => e.stopPropagation())));
+      tg.addEventListener('change', () => { try { localStorage.setItem('hub-music', tg.checked ? '1' : '0'); } catch (e) {} tg.checked ? start() : stop(); });
+      vr.addEventListener('input', () => setVol(Number(vr.value)));
+      // it was on last time: start with the first click anywhere (browsers need a click before sound)
+      let wasOn = false; try { wasOn = localStorage.getItem('hub-music') === '1'; } catch (e) {}
+      if (wasOn) { tg.checked = true; const go = () => { document.removeEventListener('pointerdown', go, true); if (tg.checked && !on) start(); }; document.addEventListener('pointerdown', go, true); }
+    }
+    return { start, stop, duck };
   })();
   window.Hub = { FB_ON, ADMIN, googleSignIn, saveRemote, onSignedIn, onSignOut, showCoinHelp: () => $('coinModal').classList.add('open') };
   start();
