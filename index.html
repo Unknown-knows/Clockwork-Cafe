@@ -1607,6 +1607,35 @@
   @media (prefers-reduced-motion:reduce) { .cat-bar, .cat-bar.open, .games { transition:none; } }
   .mb-list { max-height:46vh; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--wood) transparent; }
   .phone-empty { text-align:center; padding:44px 20px; color:var(--foam); font:16px/1.5 'Inter',sans-serif; } .phone-empty b { display:block; font:400 28px/1.2 Anton,Impact,sans-serif; margin-bottom:8px; }
+  /* ---- dice ---- */
+  #diceBtn.roll svg { animation:diceRoll .55s cubic-bezier(.3,.7,.3,1); } @keyframes diceRoll { 0% { transform:none; } 50% { transform:rotate(220deg) scale(1.25); } 100% { transform:rotate(360deg); } }
+  /* ---- friends playing now ---- */
+  .badge.live { left:8px; right:auto; top:auto; bottom:calc(8px + 2.2em); max-width:calc(100% - 16px); box-sizing:border-box; display:flex; align-items:center; gap:6px; background:rgba(28,20,15,.88); color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; letter-spacing:0; } .badge.live i { flex:none; width:8px; height:8px; border-radius:50%; background:#8fd06a; }
+  #friendsBtn.live { box-shadow:0 0 0 3px #8fb573, 0 6px 16px rgba(42,30,23,.18); }
+  .live-pic { width:52px; height:42px; border-radius:9px; overflow:hidden; background:var(--roast-card); display:grid; place-items:center; font:400 20px Anton,Impact,sans-serif; color:var(--foam); flex:none; } .live-pic img { width:100%; height:100%; object-fit:cover; }
+  /* ---- coming soon ---- */
+  .soon-card { cursor:default; } .soon-card:hover { transform:none; } .soon-card .game-pic img, .soon-card .no-pic { filter:saturate(.55) brightness(.75); }
+  .soon-btn { position:absolute; left:8px; right:8px; bottom:8px; z-index:2; height:36px; border:none; border-radius:10px; background:var(--caramel); color:var(--roast-deep); font:700 14px 'Inter',sans-serif; cursor:pointer; } .soon-btn:hover { filter:brightness(1.08); } .soon-btn.on { background:var(--sage); color:#fff; } .soon-btn:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
+  button.hub-picprev { padding:0; font-family:'Inter',sans-serif; } #snWait { margin:0; }
+  /* ---- site themes ---- */
+  body.themed { background:var(--th-solid); } body.themed .stage { background:var(--th-bg); } body.themed .stage::before, body.themed.dark .stage::before { background:var(--th-pat) top center repeat; filter:none; }
+  body.theme-dark :is(.hub-strip, .search-results, .fav-view) h3 { color:var(--cream-txt); } body.theme-light :is(.hub-strip, .search-results, .fav-view) h3 { color:var(--roast); }
+  .th-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; } .th-card { background:var(--roast-deep); border:2px solid transparent; border-radius:18px; padding:10px 10px 12px; text-align:center; } .th-card.on { border-color:var(--sage); } .th-card b { display:block; margin:9px 0; font:400 17px/1.1 Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; } .th-card .gp-btn { width:100%; padding:0 8px; }
+  .th-pic { position:relative; display:flex; align-items:center; justify-content:center; gap:6px; aspect-ratio:16/10; border-radius:11px; overflow:hidden; background:#fffcea; } .th-pic::before { content:''; position:absolute; inset:0; background:var(--p) 0 0/70px auto repeat; } .th-pic i { position:relative; width:22%; aspect-ratio:1; border-radius:5px; background:linear-gradient(#000 24%,#3a271c 24%); box-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .strips { display:flex; gap:32px; } .strips > .hub-strip { flex:1 1 0; min-width:0; } @media (max-width:900px) { .strips { display:block; } }
+  .soon-card .game-name { text-align:center; }
+  @media (max-width:560px) { .th-row { grid-template-columns:1fr 1fr; gap:10px; } }
+  /* ---- site tour ---- */
+  .tour { position:fixed; inset:0; z-index:95; display:none; } .tour.open { display:block; }
+  .tour-hole { position:absolute; box-shadow:0 0 0 3px var(--caramel), 0 0 0 200vmax rgba(20,13,9,.72); transition:left .3s, top .3s, width .3s, height .3s; } .tour.center .tour-hole { box-shadow:0 0 0 200vmax rgba(20,13,9,.72); }
+  .tour-box { position:absolute; width:min(340px,calc(100vw - 24px)); box-sizing:border-box; background:#352519; border:1px solid rgba(232,195,158,.3); border-radius:20px; padding:18px 20px 16px; color:var(--cream-txt); box-shadow:0 18px 44px rgba(0,0,0,.45); transition:left .3s, top .3s; }
+  .tour-box::before { content:''; position:absolute; left:var(--ax,50%); width:20px; height:20px; margin-left:-10px; background:var(--caramel); display:none; } .tour-box[data-side=under]::before { display:block; top:-13px; clip-path:polygon(50% 0,100% 65%,0 65%); } .tour-box[data-side=over]::before { display:block; bottom:-13px; clip-path:polygon(0 35%,100% 35%,50% 100%); } .tour.center .tour-box::before { display:none; }
+  .tour-box h2 { font:400 24px/1.15 Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; margin:0 0 6px; } .tour-box p { margin:0 0 16px; font:15px/1.5 'Inter',sans-serif; color:var(--cream-txt); }
+  .tour-row { display:flex; align-items:center; gap:8px; } .tour-row small { flex:1; color:var(--foam); font:13px 'Inter',sans-serif; } .tour-row [hidden] { display:none; } .tour-skip { background:none; border:none; color:var(--foam); font:600 14px 'Inter',sans-serif; padding:10px 8px; cursor:pointer; } .tour-skip:hover { color:#fff; } .tour-row button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+  /* ---- check games ---- */
+  #ckBar { display:block; margin:0 0 10px; } #ckBar[hidden] { display:none; } #ckFill { transition:width .2s; } .ck-list { max-height:50vh; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--wood) transparent; } .ck-list h3 { font:400 18px Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; margin:16px 0 8px; }
+  .ck-row { display:flex; align-items:center; gap:12px; background:var(--roast-deep); border-radius:12px; padding:10px 12px 10px 14px; margin-bottom:6px; } .ck-row div { flex:1; min-width:0; } .ck-row b { display:block; color:#fff; font-size:15px; overflow-wrap:anywhere; } .ck-row span { color:var(--foam); font-size:13.5px; line-height:1.4; } .ck-note { font-size:13px; color:var(--foam); margin:12px 0 0; }
+  @media (prefers-reduced-motion:reduce) { .tour-hole, .tour-box { transition:none; } }
 </style>
 </head>
 <body>
@@ -1666,10 +1695,14 @@
       <button class="round-btn" id="bellBtn" type="button" title="Notifications" aria-label="Notifications" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><i class="bell-count" id="bellCount" hidden>0</i></button>
       <button class="round-btn" id="friendsBtn" type="button" title="Friends" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4zm7 0c-.5 0-1 0-1.5.1 1.5.9 2.5 2.2 2.5 3.9v3h5v-3c0-2.2-3.2-4-6-4z"/></svg><i class="btn-dot" id="friendsDot" hidden></i></button>
       <button class="round-btn" id="wheelBtn" type="button" title="Daily spin" aria-label="Daily spin" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 2.1A8 8 0 0 1 19.9 11H13zM11 4.1V11H4.1A8 8 0 0 1 11 4.1zM4.1 13H11v6.9A8 8 0 0 1 4.1 13zM13 19.9V13h6.9a8 8 0 0 1-6.9 6.9z"/></svg></button>
+      <button class="round-btn" id="diceBtn" type="button" title="Surprise me" aria-label="Surprise me: play a random game"><svg viewBox="0 0 24 24" aria-hidden="true" fill-rule="evenodd"><path d="M5 2.500h14A2.500 2.500 0 0 1 21.500 5v14a2.500 2.500 0 0 1-2.500 2.500H5A2.500 2.500 0 0 1 2.500 19V5A2.500 2.500 0 0 1 5 2.500zM7.500 5.800a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm9 0a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zM12 10.300a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm-4.500 4.500a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400zm9 0a1.700 1.700 0 1 0 0 3.400 1.700 1.700 0 0 0 0-3.400z"/></svg></button>
       <button class="fav-toggle" id="favToggle" type="button" hidden aria-pressed="false" title="Show my favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.4 4.5 6.2 4.5c2.3 0 3.8 1.3 4.8 2.8.9-1.5 2.5-2.8 4.8-2.8 3.8 0 5.8 4 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span id="favCount">0</span></button>
       <label class="hub-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg><input id="hubSearch" type="search" placeholder="Search games" autocomplete="off" aria-label="Search games"></label>
     </div>
+    <div class="strips">
     <div class="hub-strip" id="stripRecent" hidden><h3>Recently played</h3><div class="strip-row"></div></div>
+    <div class="hub-strip" id="stripSoon" hidden><h3>Coming soon</h3><div class="strip-row"></div></div>
+    </div>
     <div class="fav-view" id="favView" hidden><h3>My favorites</h3><div class="strip-grid"></div></div>
     <div class="search-results" id="searchResults" hidden><h3 id="searchTitle">Results</h3><div class="strip-grid"></div><button class="req-btn" id="searchReq" hidden>Request this game</button></div>
     <div class="games-canvas" id="gamesGrid"><div class="snap-guide" id="snapGuide"></div><div class="drop-ghost" id="dropGhost"><b>DROP GAMES</b>.zip or .html, one or many<small>Hold Shift to skip the editor</small></div></div>
@@ -1968,6 +2001,35 @@
       <div class="lb-tabs" id="lbTabs" role="tablist"><button class="lb-tab on" data-t="week" role="tab">This week</button><button class="lb-tab" data-t="all" role="tab">All time</button></div>
       <p id="lbSub">Most play time this week. Resets every Monday.</p><ol class="lb-list" id="lbList"></ol>
       <div class="hub-actions"><button class="gp-btn primary" id="lbClose">Close</button></div></div>
+  </div>
+
+  <!-- site themes -->
+  <div class="hub-modal" id="thModal" role="dialog" aria-modal="true" aria-labelledby="thTitle">
+    <div class="hub-card wide"><h2 id="thTitle">Site themes</h2><p>Only you see your theme. You have <b id="thCoins">0</b> coins.</p>
+      <div class="th-row" id="thRow"></div><div class="hub-actions"><button class="gp-btn" id="thClose">Close</button></div></div>
+  </div>
+
+  <!-- ADMIN: coming soon -->
+  <div class="hub-modal" id="snModal" role="dialog" aria-modal="true" aria-labelledby="snTitle">
+    <form class="hub-card" id="snForm"><h2 id="snTitle">Coming soon</h2><p>Shows on a shelf above the games. Players can ask to be told when it's out.</p>
+      <label class="hub-field"><span>Name</span><input type="text" id="snName" maxlength="40" placeholder="Game name"></label>
+      <div class="hub-field"><span>Picture</span><button type="button" class="hub-picprev" id="snPic" aria-label="Choose picture">click or drop</button><input type="file" id="snFile" accept="image/*" hidden></div>
+      <p class="rs-msg" id="snWait"></p><p class="hub-err" id="snMsg" role="status"></p>
+      <div class="hub-actions"><button type="button" class="gp-btn danger" id="snDel" hidden>Remove</button><button type="button" class="gp-btn" id="snOut" hidden>It's out, add the game</button><button type="button" class="gp-btn" id="snCancel">Cancel</button><button class="gp-btn primary" id="snSave">Add to shelf</button></div></form>
+  </div>
+
+  <!-- site tour -->
+  <div class="tour" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <div class="tour-hole" id="tourHole"></div>
+    <div class="tour-box" id="tourBox"><h2 id="tourTitle"></h2><p id="tourText"></p>
+      <div class="tour-row"><small id="tourNum"></small><button type="button" class="tour-skip" id="tourSkip">Skip</button><button type="button" class="gp-btn" id="tourBack">Back</button><button type="button" class="gp-btn primary" id="tourNext">Next</button></div></div>
+  </div>
+
+  <!-- ADMIN: check games -->
+  <div class="hub-modal" id="ckModal" role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+    <div class="hub-card"><h2 id="ckTitle">Check games</h2><p id="ckMsg" role="status"></p><div class="st-bar" id="ckBar"><i id="ckFill"></i></div>
+      <div class="ck-list" id="ckList"></div>
+      <div class="hub-actions"><button class="gp-btn" id="ckAgain">Check again</button><button class="gp-btn primary" id="ckClose">Close</button></div></div>
   </div>
 
   <!-- ADMIN: mobile games -->
@@ -4556,7 +4618,7 @@ const HUB_CONFIG = {
   const Controls = (() => {
     const el = $('hubControls'), sec = $('gamesSection');
     let spot = { side: 'right', x: 0, y: 0, icons: {} }; // x: distance from that side, y: down from the top (fractions of the games width)
-    const ICONS = { bell: $('bellBtn'), friends: $('friendsBtn'), wheel: $('wheelBtn'), fav: $('favToggle') }; // in bar order
+    const ICONS = { bell: $('bellBtn'), friends: $('friendsBtn'), wheel: $('wheelBtn'), dice: $('diceBtn'), fav: $('favToggle') }; // in bar order
     let justDragged = false;
     const geo = () => { const cs = getComputedStyle(sec), pad = parseFloat(cs.paddingLeft) || 0; return { pad, W: sec.clientWidth - pad * 2, top: sec.querySelector('.controls-space').offsetTop }; };
     function putAt(node, sp, anim) {
@@ -4753,6 +4815,8 @@ const HUB_CONFIG = {
         '<button type="button" class="dropdown-item" id="ddLoadBk">Load backup</button>' +
         '<button type="button" class="dropdown-item" id="ddAllChats">All chats</button>' +
         '<button type="button" class="dropdown-item" id="ddAnnounce">Announcement</button>' +
+        '<button type="button" class="dropdown-item" id="ddSoon">Coming soon</button>' +
+        '<button type="button" class="dropdown-item" id="ddCheck">Check games</button>' +
         '<button type="button" class="dropdown-item" id="ddMobile">Mobile games</button>' +
         '<button type="button" class="dropdown-item" id="ddHelpers">Helpers</button>' +
         '<button type="button" class="dropdown-item" id="ddRequests">Game requests<span class="dd-count" id="ddRqCount" hidden>0</span></button>' +
@@ -4772,6 +4836,8 @@ const HUB_CONFIG = {
         try { await Usage.setSettings({ limitOn: !s.limitOn }); } catch (err) { note('Could not change the limit: ' + err.message); }
         paintLimit();
       });
+      ddBox.querySelector('#ddSoon').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Soon.edit(null); });
+      ddBox.querySelector('#ddCheck').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Checker.open(); });
       ddBox.querySelector('#ddMobile').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); openMobileList(); });
       ddBox.querySelector('#ddHelpers').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Helpers.edit(); });
       ddBox.querySelector('#ddAnnounce').addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Announce.edit(); });
@@ -4796,7 +4862,7 @@ const HUB_CONFIG = {
     catch (e) { games = []; note('Could not load games: ' + e.message); }
     try { statsMap = await Stats.all(); } catch (e) { statsMap = {}; }
     renderGrid();
-    Bell.checkGames(); Gotw.load();
+    Soon.load().finally(() => Bell.checkGames()); Gotw.load(); Live.load();
   }
   function note(t) { const n = $('gamesNote'); n.textContent = t || ''; n.hidden = !t; }
 
@@ -4830,7 +4896,7 @@ const HUB_CONFIG = {
     $('editModal').classList.add('open');
     setTimeout(() => (file ? $('edName') : $('edDrop')).focus(), 50);
   }
-  function closeEditor() { $('editModal').classList.remove('open'); pendingSpot = null;
+  function closeEditor() { $('editModal').classList.remove('open'); pendingSpot = null; Soon.releasing = null;
     if (edQueue.length) { setTimeout(nextInQueue, 250); return; }
     if (edTotal > 1) { const n = edAdded, t = edTotal; setTimeout(() => Tally.done(n, t, [], 0), 500); }
     edTotal = edAdded = 0;
@@ -4856,8 +4922,8 @@ const HUB_CONFIG = {
   for (const t of ['dragleave', 'drop']) pp.addEventListener(t, e => { e.preventDefault(); pp.classList.remove('over'); });
   pp.addEventListener('drop', e => takePic(e.dataTransfer.files[0]));
   // make the box picture small (640x512 jpeg) so it fits in the game's record
-  async function shrink(f) {
-    const img = await createImageBitmap(f), W = 640, H = 512, c = document.createElement('canvas');
+  async function shrink(f, W = 640, H = 512) {
+    const img = await createImageBitmap(f), c = document.createElement('canvas');
     c.width = W; c.height = H; const x = c.getContext('2d');
     const s = Math.max(W / img.width, H / img.height);
     x.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
@@ -4895,6 +4961,7 @@ const HUB_CONFIG = {
         const old = salesMap['game:' + saved.id];
         if ((old ? old.pct : 0) !== pct || (old ? old.until || 0 : 0) !== until) { try { await saveSale('game:' + saved.id, pct, until); } catch (e) { note('Could not save the sale: ' + e.message); } }
       }
+      if (!edGame && Soon.releasing) await Soon.released(saved.id);
       if (!edGame && edTotal) edAdded++;
       closeEditor();
       await loadGames();
@@ -4962,14 +5029,15 @@ const HUB_CONFIG = {
     isHelper = false;
     if (!isAdmin) Helpers.list().then(l => { const v = FB_ON ? !!(fb && fb.auth.currentUser && fb.auth.currentUser.emailVerified) : true; isHelper = v && l.includes(email); if (isHelper) renderGrid(); paintHelperBox(); }).catch(() => {});
     $('gamesSection').classList.add('show');
-    dailyBonus(); ensureLbItem(); Controls.load(); loadSales().then(() => renderGrid()); paintWheelBtn(); paintFriendBadge(); Bell.paint(); Gifts.claim(); Announce.load();
-    if (!window.__giftPoll) window.__giftPoll = setInterval(() => { if (currentProfile && !document.hidden) { Gifts.claim(); paintFriendBadge(); Announce.load(); } }, 60000);
+    Themes.apply(currentProfile && currentProfile.theme); dailyBonus(); ensureLbItem(); Controls.load(); loadSales().then(() => renderGrid()); paintWheelBtn(); paintFriendBadge(); Bell.paint(); Gifts.claim(); Announce.load();
+    if (!window.__giftPoll) window.__giftPoll = setInterval(() => { if (currentProfile && !document.hidden) { Gifts.claim(); paintFriendBadge(); Announce.load(); Live.load(); } }, 60000);
+    Tour.maybe();
     note(isAdmin && !FB_ON ? 'Admin: Firebase isn\'t connected yet, so games you add are only saved on this computer.' : '');
     loadGames();
   }
   async function onSignOut() {
     closeGame(); isAdmin = false; isHelper = false; paintHelperBox(); $('gamesSection').classList.remove('show'); paintBoard();
-    $('bellBtn').hidden = true; $('bellPop').hidden = true; $('wheelBtn').hidden = true; $('annBar').hidden = true;
+    $('bellBtn').hidden = true; $('bellPop').hidden = true; $('wheelBtn').hidden = true; $('annBar').hidden = true; Themes.apply(null); Live.clear(); Tour.stop();
     if (FB_ON) { try { const { auth, A } = await fbInit(); await A.signOut(auth); } catch (e) {} }
   }
   async function start() {
@@ -5017,7 +5085,7 @@ const HUB_CONFIG = {
     return (isNew ? '<span class="badge new">NEW</span>' : '') + (n ? '<span class="badge plays">' + PLAY_SVG + fmtN(n) + '</span>' : '') +
       (v && !(g.cost > 0) ? '<span class="badge likes">' + THUMB_SVG + Math.round((st.up || 0) / v * 100) + '%</span>' : '') +
       (isGotd(g) ? '<span class="badge gotd" title="Game of the day: 2× coins" aria-label="Game of the day, 2 times coins">' + SVG.star + '</span>' : '') +
-      (Gotw.is(g) ? '<span class="badge gotw" title="Game of the week: picked by players" aria-label="Game of the week">' + SVG.trophy + '</span>' : '');
+      (Gotw.is(g) ? '<span class="badge gotw" title="Game of the week: picked by players" aria-label="Game of the week">' + SVG.trophy + '</span>' : '') + Live.badge(g);
   }
 
   /* =================== rows: recently played + favorites, and search =================== */
@@ -5035,6 +5103,7 @@ const HUB_CONFIG = {
   }
   function stripsVisible() {
     const searching = !!$('hubSearch').value.trim() || favMode || !!catFilter;
+    $('stripSoon').hidden = searching || !Soon.any();
     $('stripRecent').hidden = searching || !$('stripRecent').querySelector('.strip-row').children.length;
   }
   function renderStrips() {
@@ -5060,7 +5129,7 @@ const HUB_CONFIG = {
     if (on === favMode) return;
     favMode = on; clearTimeout(favBusy);
     $('favToggle').setAttribute('aria-pressed', on); $('favToggle').title = on ? 'Show all games' : 'Show my favorites';
-    const others = [canvas, $('stripRecent')], fv = $('favView');
+    const others = [canvas, $('stripRecent'), $('stripSoon')], fv = $('favView');
     if (on) {
       if ($('hubSearch').value) { $('hubSearch').value = ''; $('hubSearch').parentElement.classList.remove('has-text'); runSearch(); }
       others.forEach(el => el.classList.add('is-fading'));
@@ -5108,6 +5177,7 @@ const HUB_CONFIG = {
   const DAILY_BONUS = 200;
   function dailyBonus() {
     const p = currentProfile; if (!p) return;
+    if (!p.lastBonus && !(p.stats && p.stats.opens)) p.tourDue = true; // brand new player: show them around
     const today = new Date().toDateString();
     countDay();
     if (p.lastBonus === today) { checkAch(); return; }
@@ -5145,6 +5215,10 @@ const HUB_CONFIG = {
     const wh = document.createElement('button'); wh.type = 'button'; wh.className = 'dropdown-item'; wh.id = 'ddWheel'; wh.textContent = 'Daily spin';
     const vo = document.createElement('button'); vo.type = 'button'; vo.className = 'dropdown-item'; vo.id = 'ddVote'; vo.textContent = 'Game of the week';
     const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'dropdown-item'; sk.id = 'ddSkins'; sk.textContent = 'My skins';
+    const th = document.createElement('button'); th.type = 'button'; th.className = 'dropdown-item'; th.id = 'ddThemes'; th.textContent = 'Site themes';
+    const tr = document.createElement('button'); tr.type = 'button'; tr.className = 'dropdown-item'; tr.id = 'ddTour'; tr.textContent = 'Site tour';
+    lbItem.after(tr); tr.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Tour.start(); });
+    lbItem.after(th); th.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Themes.open(); });
     lbItem.after(sk); sk.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Skins.open(); });
     lbItem.after(vo); vo.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Gotw.open(); });
     lbItem.after(wh); wh.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); openWheel(); });
@@ -5576,7 +5650,7 @@ const HUB_CONFIG = {
   function publicCard(p) {
     const s = pst();
     const title = p.title && (p.ach || []).includes(p.title) ? p.title : '';
-    return { ach: ((p.ach) || []).length, playSec: Math.round(s.playSec), streak: s.streak || 0, eq: p.equipped || {}, seen: Date.now(), now: cur ? String(cur.name).slice(0, 40) : '', title, gw: p.gw || {} };
+    return { ach: ((p.ach) || []).length, playSec: Math.round(s.playSec), streak: s.streak || 0, eq: p.equipped || {}, seen: Date.now(), now: cur ? String(cur.name).slice(0, 40) : '', title, gw: p.gw || {}, nowId: cur ? cur.id : '', soon: (p.soon || []).slice(0, 20) };
   }
   function lbDoc(p) {
     const w = weekSec();
@@ -5585,11 +5659,12 @@ const HUB_CONFIG = {
   // offline (no Firebase): everyone on this computer
   function localPlayers() {
     const out = [];
+    let nowMap = {}; try { nowMap = JSON.parse(localStorage.getItem('hub-now') || '{}'); } catch (e) {}
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!/^player-profile:/.test(k) || k === 'player-profile:active') continue;
       try { const p = JSON.parse(localStorage.getItem(k)); if (p && p.email) { const s = p.stats || {}, w = s.week && s.week.k === weekKey() ? s.week.sec : 0, id = p.email.toLowerCase();
-        out.push({ id, name: p.name, coins: p.coins || 0, code: friendCode(id), wk: { [weekKey()]: Math.round(w) }, card: { title: p.title || '', ach: (p.ach || []).length, playSec: Math.round(s.playSec || 0), streak: s.streak || 0, gw: p.gw || {}, eq: p.equipped || {}, seen: id === myId() ? Date.now() : (p.savedAt || 0), now: '' } }); } } catch (e) {}
+        out.push({ id, name: p.name, coins: p.coins || 0, code: friendCode(id), wk: { [weekKey()]: Math.round(w) }, card: { soon: p.soon || [], title: p.title || '', ach: (p.ach || []).length, playSec: Math.round(s.playSec || 0), streak: s.streak || 0, gw: p.gw || {}, eq: p.equipped || {}, seen: id === myId() ? Date.now() : (p.savedAt || 0), now: '', ...(nowMap[id] || {}) } }); } } catch (e) {}
     }
     return out;
   }
@@ -5736,6 +5811,7 @@ const HUB_CONFIG = {
     if (inc.length) html += '<h3 class="ms-h">Friend requests</h3>' + inc.map(x => '<div class="fr-row"><b>' + esc(x.fromName) + '</b><span class="fr-sub">wants to be friends</span><span class="fr-btns"><button class="gp-btn primary" data-acc="' + esc(x.from) + '">Accept</button><button class="gp-btn" data-dec="' + esc(x.from) + '">No thanks</button></span></div>').join('');
     const out = r.outgoing.filter(x => x.status === 'pending');
     if (out.length) html += '<h3 class="ms-h">Sent</h3>' + out.map(x => '<div class="fr-row"><b>' + esc(x.toName) + '</b><span class="fr-sub">waiting for them to accept</span></div>').join('');
+    html += Live.section(people);
     html += '<h3 class="ms-h">Friends <span>' + people.length + '</span></h3>';
     html += people.length ? people.sort((a, b) => ((b.card || {}).seen || 0) - ((a.card || {}).seen || 0)).map(p => {
       const c = p.card || {}, on = c.seen && Date.now() - c.seen < 3 * 60000;
@@ -5747,7 +5823,8 @@ const HUB_CONFIG = {
   $('frList').addEventListener('click', async e => {
     const t = e.target.closest('button, [data-card]'); if (!t) return;
     try {
-      if (t.dataset.acc) { t.disabled = true; await Friends.accept(t.dataset.acc); paintFriends(); paintFriendBadge(); }
+      if (t.dataset.play) { const g = games.find(x => x.id === t.dataset.play); if (g) { $('frModal').classList.remove('open'); openGame(g); } }
+      else if (t.dataset.acc) { t.disabled = true; await Friends.accept(t.dataset.acc); paintFriends(); paintFriendBadge(); }
       else if (t.dataset.dec) { t.disabled = true; await Friends.decline(t.dataset.dec); paintFriends(); paintFriendBadge(); }
       else if (t.dataset.chat) openChat(t.dataset.chat, t.dataset.name);
       else if (t.dataset.gift) openGift(t.dataset.gift, t.dataset.name);
@@ -5890,7 +5967,7 @@ const HUB_CONFIG = {
       const seen = currentProfile.gamesSeenAt;
       const newest = games.reduce((m, g) => Math.max(m, g.createdAt || 0), 0);
       if (!seen || isAdmin) { if (seen !== Math.max(Date.now(), newest)) { currentProfile.gamesSeenAt = Math.max(Date.now(), newest); persistProfile(); } return; } // first visit, or the admin who adds them: no notes
-      const fresh = games.filter(g => shown(g) && (g.createdAt || 0) > seen && g.owner !== myUid()).sort((a, b) => a.createdAt - b.createdAt);
+      const fresh = games.filter(g => shown(g) && !Soon.told.has(g.id) && (g.createdAt || 0) > seen && g.owner !== myUid()).sort((a, b) => a.createdAt - b.createdAt);
       if (!fresh.length) return;
       currentProfile.gamesSeenAt = newest;
       fresh.slice(-5).forEach(g => add({ kind: 'game', gid: g.id, text: 'New game: ' + g.name }));
@@ -6231,6 +6308,237 @@ const HUB_CONFIG = {
     return { show, hide };
   })();
 
+  /* =================== friends playing right now =================== */
+  const Live = (() => {
+    let by = new Map(), at = 0; // game id → friends' names
+    const playing = p => { const c = p.card || {}; return c.nowId && c.seen && Date.now() - c.seen < 3 * 60000 ? games.find(g => g.id === c.nowId && shown(g)) : null; };
+    function set(people) {
+      const m = new Map(); people.forEach(p => { const g = playing(p); if (g) m.set(g.id, [...(m.get(g.id) || []), String(p.name || 'A friend')]); });
+      const same = JSON.stringify([...m]) === JSON.stringify([...by]); by = m; $('friendsBtn').classList.toggle('live', m.size > 0); $('friendsBtn').title = m.size ? 'Friends (playing now)' : 'Friends';
+      if (!same) document.querySelectorAll('.game-card, .mini-card').forEach(c => { if (!c.__g) return; const o = c.querySelector('.badge.live'), h = badge(c.__g); if (o) o.remove(); if (h) c.querySelector('.game-pic').insertAdjacentHTML('beforeend', h); });
+    }
+    async function load() { // at most every 2 minutes, and never while you're in a game, to keep Firebase reads low
+      if (!currentProfile || cur || document.hidden || Date.now() - at < 115000) return; at = Date.now();
+      try { const ids = (await Friends.list()).slice(0, 25); set((await Promise.all(ids.map(id => getPlayer(id).catch(() => null)))).filter(Boolean)); } catch (e) {}
+    }
+    const who = l => l.length === 1 ? l[0] : l.length === 2 ? l[0] + ' and ' + l[1] : l[0] + ' and ' + (l.length - 1) + ' more';
+    const badge = g => by.has(g.id) ? '<span class="badge live"><i></i>' + esc(who(by.get(g.id))) + '</span>' : '';
+    function section(people) {
+      set(people); at = Date.now(); const l = people.map(p => ({ p, g: playing(p) })).filter(x => x.g);
+      return l.length ? '<h3 class="ms-h">Playing now</h3>' + l.map(({ p, g }) => '<div class="fr-row live-row"><span class="live-pic">' + (g.thumb ? '<img src="' + esc(g.thumb) + '" alt="">' : esc((g.name || '?').charAt(0).toUpperCase())) + '</span><b>' + esc(p.name) + '</b><span class="fr-sub">' + esc(g.name) + '</span><span class="fr-btns"><button class="gp-btn primary" data-play="' + esc(g.id) + '">Play it too</button></span></div>').join('') : '';
+    }
+    return { load, badge, section, clear() { by = new Map(); at = 0; $('friendsBtn').classList.remove('live'); } };
+  })();
+
+  /* =================== surprise me: a random game you haven't played =================== */
+  $('diceBtn').addEventListener('click', () => {
+    const p = currentProfile || {}, played = id => ((p.stats && p.stats.perGame) || {})[id] || (p.recent || []).includes(id);
+    const ok = games.filter(g => shown(g) && (!(g.cost > 0) || gameCost(g) === 0 || canEdit(g))), fresh = ok.filter(g => !played(g.id)), last = (p.recent || []).slice(0, Math.max(1, ok.length - 2)), other = ok.filter(g => !last.includes(g.id)); // played them all? take turns, so it never reopens the same one over and over
+    // only free games, so it never spends your coins
+    // the dice stops before the reload ban would ever warn you
+    const loads = isAdmin ? {} : p.hubLoads || {}, live = id => (loads[id] || []).filter(t => Date.now() - t < RELOAD.windowMin * 60000), all = Object.keys(loads).flatMap(live).sort((x, y) => x - y);
+    const calm = l => l.filter(g => live(g.id).length < RELOAD.warnAt - 1), from = [fresh, other, ok].map(calm).find(l => l.length) || [], b = $('diceBtn');
+    const say = t => { note(t); setTimeout(() => { if ($('gamesNote').textContent === t) note(''); }, 6000); };
+    if (!ok.length) return say('No free games to roll yet.');
+    if (!from.length || all.length >= RELOAD.allWarnAt - 1) { const m = Math.max(1, Math.ceil((all[0] + RELOAD.windowMin * 60000 - Date.now()) / 60000)); return say('The dice needs a break. Roll again in about ' + m + (m === 1 ? ' minute.' : ' minutes.')); }
+    if (b.classList.contains('roll')) return; b.classList.add('roll');
+    setTimeout(() => { b.classList.remove('roll'); if (!cur) openGame(from[Math.floor(Math.random() * from.length)]); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550);
+  });
+
+  /* =================== coming soon shelf =================== */
+  // saved in settings/soon. A released one stays in the list (without its picture) so players who asked still get their bell
+  const Soon = (() => {
+    let list = [], pic, editing = null, busy = false; const told = new Set(), MAX = 12;
+    const norm = t => String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const gameOf = x => x.gid ? games.find(g => g.id === x.gid) : games.find(g => norm(g.name) && norm(g.name) === norm(x.name) && (g.createdAt || 0) > x.at);
+    const open = () => list.filter(x => !x.gid && !gameOf(x)), wants = id => ((currentProfile && currentProfile.soon) || []).includes(id);
+    async function read() {
+      if (FB_ON) { const { db, F } = await fbInit(); const d = await F.getDoc(F.doc(db, 'settings', 'soon')); return d.exists() ? d.data().list || [] : []; }
+      return JSON.parse(localStorage.getItem('hub-soon') || '[]');
+    }
+    async function save(l) { if (FB_ON) { const { db, F } = await fbInit(); await F.setDoc(F.doc(db, 'settings', 'soon'), { list: l }); } else localStorage.setItem('hub-soon', JSON.stringify(l)); list = l; paint(); }
+    async function load() {
+      if (!currentProfile) return;
+      try { list = await read(); } catch (e) { return; }
+      const left = [];
+      for (const id of currentProfile.soon || []) {
+        const x = list.find(y => y.id === id), g = x && gameOf(x);
+        if (!x) continue; // taken off the shelf
+        if (g && shown(g)) { told.add(g.id); Bell.add({ kind: 'game', gid: g.id, text: g.name + ' is out! Tap to play' }); } else left.push(id);
+      }
+      if (left.length !== (currentProfile.soon || []).length) { currentProfile.soon = left; persistProfile(); }
+      paint();
+    }
+    function paint() {
+      $('stripSoon').querySelector('.strip-row').innerHTML = open().map(x => '<div class="mini-card soon-card" data-id="' + esc(x.id) + '"><div class="game-name">' + esc(x.name) + '</div><div class="game-pic">' + (x.thumb ? '<img src="' + esc(x.thumb) + '" alt="">' : '<span class="no-pic">' + esc((x.name || '?').charAt(0).toUpperCase()) + '</span>') +
+        (isAdmin ? '<button type="button" class="soon-btn" data-a="edit">Edit</button>' : '<button type="button" class="soon-btn' + (wants(x.id) ? ' on' : '') + '" data-a="tell" aria-pressed="' + wants(x.id) + '">' + (wants(x.id) ? 'We\'ll tell you' : 'Tell me') + '</button>') + '</div></div>').join('');
+      stripsVisible();
+    }
+    $('stripSoon').addEventListener('click', e => {
+      const b = e.target.closest('[data-a]'); if (!b || !currentProfile) return; const id = b.closest('.soon-card').dataset.id;
+      if (b.dataset.a === 'edit') return edit(list.find(x => x.id === id));
+      currentProfile.soon = wants(id) ? currentProfile.soon.filter(x => x !== id) : [...(currentProfile.soon || []), id].slice(-20); persistProfile(); paint();
+      const n = $('stripSoon').querySelector('.soon-card[data-id="' + CSS.escape(id) + '"] button'); if (n) n.focus({ preventScroll: true });
+    });
+    const msg = t => { $('snMsg').textContent = t || ''; }, prev = src => { $('snPic').innerHTML = src ? '<img src="' + esc(src) + '" alt="">' : 'click or drop'; };
+    function edit(x) {
+      if (!isAdmin) return; editing = x; pic = x ? x.thumb || '' : ''; msg('');
+      $('snTitle').textContent = x ? 'Edit coming soon' : 'Coming soon'; $('snName').value = x ? x.name : ''; prev(pic); $('snOut').hidden = $('snDel').hidden = !x; $('snSave').textContent = x ? 'Save' : 'Add to shelf'; $('snWait').textContent = '';
+      $('snModal').classList.add('open'); setTimeout(() => $('snName').focus(), 60);
+      if (x) waiting(x.id).then(n => { if (editing === x) $('snWait').textContent = n + (n === 1 ? ' player wants' : ' players want') + ' to know when it\'s out.'; }).catch(() => {});
+    }
+    async function waiting(id) {
+      if (FB_ON) { const { db, F } = await fbInit(); return (await F.getCountFromServer(F.query(F.collection(db, 'leaderboard'), F.where('card.soon', 'array-contains', id)))).data().count; }
+      return localPlayers().filter(p => p.card.soon.includes(id)).length;
+    }
+    async function take(f) { if (!f || !/^image\//.test(f.type)) { msg('That is not a picture.'); return; } try { pic = await shrink(f, 400, 320); prev(pic); msg(''); } catch (e) { msg('Could not read that picture.'); } }
+    $('snPic').addEventListener('click', () => $('snFile').click()); $('snFile').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) take(f); });
+    $('snModal').addEventListener('dragover', e => { e.preventDefault(); e.stopPropagation(); }); $('snModal').addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); take(e.dataTransfer.files[0]); });
+    const close = () => $('snModal').classList.remove('open'); $('snCancel').addEventListener('click', close);
+    const change = async fn => { if (busy) return false; busy = true; $('snSave').disabled = $('snDel').disabled = true; try { await save(fn((await read()).filter(x => !x.gid || Date.now() - (x.outAt || 0) < 90 * 864e5))); return true; } catch (e) { msg('Could not save: ' + e.message); return false; } finally { busy = false; $('snSave').disabled = $('snDel').disabled = false; } };
+    $('snForm').addEventListener('submit', async e => {
+      e.preventDefault(); const name = $('snName').value.trim(); if (!name) { msg('Give it a name.'); return; }
+      if (!editing && open().length >= MAX) { msg('The shelf is full (' + MAX + '). Remove one first.'); return; }
+      const x = editing; if (await change(l => x ? l.map(y => y.id === x.id ? { ...y, name, thumb: pic } : y) : [...l, { id: newId(), name, thumb: pic, at: Date.now() }])) close();
+    });
+    $('snDel').addEventListener('click', async () => { const x = editing; if (x && confirm('Take "' + x.name + '" off the shelf?') && await change(l => l.filter(y => y.id !== x.id))) close(); });
+    const api = { load, edit, told, any: () => open().length > 0, releasing: null,
+      async released(gid) { const id = api.releasing; api.releasing = null; try { await save((await read()).map(x => x.id === id ? { id: x.id, name: x.name, at: x.at, gid, outAt: Date.now() } : x)); } catch (e) { note('Could not update the coming soon shelf: ' + e.message); } } };
+    $('snOut').addEventListener('click', () => { // it's out: the normal add-game window, already filled in
+      const x = editing; if (!x) return; close(); openEditor(null); pendingSpot = null; api.releasing = x.id; $('edName').value = x.name; if (x.thumb) { edThumb = x.thumb; setThumbPrev(x.thumb); }
+    });
+    return api;
+  })();
+
+  /* =================== site themes: your own background =================== */
+  const Themes = (() => {
+    const tile = (w, h, body) => 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' + body + '</svg>') + '")';
+    const at = (d, spots, col) => spots.map(([x, y, s, r, o]) => '<path transform="translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ') scale(' + s + ')" fill="' + col + '" fill-opacity="' + (o || 1) + '" d="' + d + '"/>').join('');
+    const STAR = 'M0-10 2.500-2.500 10 0 2.500 2.500 0 10-2.500 2.500-10 0-2.500-2.500z', HEART = 'M0 9C-14-1-8-11 0-4 8-11 14-1 0 9z', LEAF = 'M0-12C9-6 9 6 0 12-9 6-9-6 0-12z', TREE = 'M0-16 9-3H5l7 11H2v6h-4V8h-10l7-11h-4z', GEM = 'M-6-8H6L12-1 0 12-12-1z';
+    const FLAKE = [0, 60, 120].map(a => '<g transform="rotate(' + a + ')"><path d="M0-14V14M-4-11 0-7 4-11M-4 11 0 7 4 11"/></g>').join('');
+    const T = [
+      { id: '', name: 'Café', price: 0 },
+      { id: 'midnight', name: 'Midnight', price: 1500, dark: 1, bg: '#121a33', pat: tile(240, 240, at(STAR, [[40, 50, .7, 0, .5], [170, 30, 1.1, 0, .35], [110, 130, .45, 0, .7], [210, 170, .7, 0, .45], [50, 200, 1, 0, .3]], '#cfdcff')) },
+      { id: 'mint', name: 'Mint', price: 1500, bg: '#e0f3e7', pat: tile(220, 220, at(LEAF, [[45, 45, 1.500, 35], [160, 70, 1.100, -40], [90, 150, 1.300, 80], [190, 180, 1.500, 15]], '#c3e5d0')) },
+      { id: 'candy', name: 'Bubblegum', price: 2000, bg: '#ffe3ec', pat: tile(200, 200, at(HEART, [[45, 45, 1.600, -14], [145, 70, 1.100, 12], [80, 140, 1.200, 8], [170, 165, 1.600, -10]], '#ffc9da')) },
+      { id: 'snow', name: 'Snow', price: 2500, bg: '#e8f1fa', pat: tile(240, 240, '<g fill="none" stroke="#c6dbef" stroke-width="2.500" stroke-linecap="round"><g transform="translate(50 55) scale(1.500)">' + FLAKE + '</g><g transform="translate(170 90) rotate(20)">' + FLAKE + '</g><g transform="translate(95 180) rotate(10) scale(1.200)">' + FLAKE + '</g><g transform="translate(205 205) scale(.8)">' + FLAKE + '</g></g>') },
+      { id: 'ocean', name: 'Ocean', price: 2500, dark: 1, bg: '#0c3a4c', pat: tile(160, 80, '<g fill="none" stroke="#19566d" stroke-width="5" stroke-linecap="round"><path d="M-40 25q20-22 40 0t40 0 40 0 40 0 40 0 40 0M-20 65q20-22 40 0t40 0 40 0 40 0 40 0"/></g>') },
+      { id: 'forest', name: 'Forest', price: 3000, dark: 1, bg: '#1c3527', pat: tile(220, 200, at(TREE, [[45, 50, 1.700], [150, 40, 1.200], [100, 125, 1.400], [190, 150, 1.800]], '#284935')) },
+      { id: 'sunset', name: 'Sunset', price: 3500, dark: 1, bg: 'linear-gradient(180deg,#b8503a,#7c3350 55%,#3a2350) fixed', solid: '#7c3350', pat: tile(300, 120, '<g fill="#fff" fill-opacity=".07"><rect x="20" y="22" width="150" height="12" rx="6"/><rect x="80" y="42" width="110" height="12" rx="6"/><rect x="190" y="88" width="90" height="12" rx="6"/></g>') },
+      { id: 'neon', name: 'Neon', price: 5000, dark: 1, bg: '#140f26', pat: tile(80, 80, '<path d="M80 0H0V80" fill="none" stroke="#ff4fa3" stroke-opacity=".28" stroke-width="2"/><circle r="4" fill="#4fe3ff" fill-opacity=".5"/><circle cx="80" r="4" fill="#4fe3ff" fill-opacity=".5"/><circle cy="80" r="4" fill="#4fe3ff" fill-opacity=".5"/><circle cx="80" cy="80" r="4" fill="#4fe3ff" fill-opacity=".5"/>') },
+      { id: 'royal', name: 'Royal gold', price: 9000, dark: 1, bg: '#2b1f0c', pat: tile(160, 160, at(GEM, [[40, 40, 1.100], [120, 120, 1.100]], '#6d5220') + at(STAR, [[120, 40, .8], [40, 120, .8]], '#c99a3a')) }
+    ];
+    const owns = t => !t.price || ((currentProfile && currentProfile.themes) || []).includes(t.id);
+    function apply(id) {
+      const t = T.find(x => x.id && x.id === id), b = document.body, ok = !!t && !!currentProfile && owns(t);
+      b.classList.toggle('themed', ok); b.classList.toggle('theme-dark', ok && !!t.dark); b.classList.toggle('theme-light', ok && !t.dark);
+      for (const [k, v] of [['--th-bg', ok && t.bg], ['--th-solid', ok && (t.solid || t.bg)], ['--th-pat', ok && t.pat]]) v ? b.style.setProperty(k, v) : b.style.removeProperty(k);
+    }
+    function paint() {
+      const p = currentProfile, now = p.theme || ''; $('thCoins').textContent = Math.floor(p.coins).toLocaleString();
+      $('thRow').innerHTML = T.map(t => { const o = owns(t), on = t.id === now, ok = p.coins >= t.price;
+        return '<div class="th-card' + (on ? ' on' : '') + '" data-id="' + t.id + '"><span class="th-pic" aria-hidden="true"' + (t.id ? '' : ' data-cafe') + '><i></i><i></i><i></i></span><b>' + esc(t.name) + '</b><button type="button" class="gp-btn' + (on || (!o && !ok) ? '' : ' primary') + '"' + (on || (!o && !ok) ? ' disabled' : '') + '>' + (on ? 'Using' : o ? 'Use' : (ok ? 'Buy ' : 'Costs ') + t.price.toLocaleString()) + '</button></div>'; }).join('');
+      $('thRow').querySelectorAll('.th-pic').forEach(x => { const t = T.find(y => y.id === x.parentNode.dataset.id); if (t.id) { x.style.background = t.bg.replace(' fixed', ''); x.style.setProperty('--p', t.pat); } });
+    }
+    function open() { if (!currentProfile) return; paint(); $('thModal').classList.add('open'); }
+    $('thRow').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || !currentProfile) return; const t = T.find(x => x.id === b.closest('.th-card').dataset.id), p = currentProfile;
+      if (!owns(t)) { if (p.coins < t.price) return; p.coins -= t.price; p.themes = [...(p.themes || []), t.id]; syncCoinDisplays(); }
+      p.theme = t.id; apply(t.id); persistProfile(); paint(); const c = $('thRow').querySelector('.on'); if (c) c.scrollIntoView({ block: 'nearest' });
+    });
+    $('thClose').addEventListener('click', () => $('thModal').classList.remove('open'));
+    return { apply, open };
+  })();
+
+  /* =================== site tour for new players =================== */
+  const Tour = (() => {
+    const el = $('tour'), hole = $('tourHole'), box = $('tourBox'); let steps = [], i = 0, on = false, wait = null, back = null;
+    const seen = n => { if (!n || n.hidden) return false; const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const STEPS = () => [
+      { t: 'Welcome to Clockwork Café!', x: 'Here\'s a quick look around. It takes about 20 seconds.' },
+      { q: () => document.querySelector('.games-canvas .game-card'), t: 'Play a game', x: 'Click any game to play. You earn ' + HUB_CONFIG.coinsPerMinute + ' coins for every minute you play.' },
+      { q: () => document.getElementById('shopBtn'), t: 'Spend your coins', x: 'Buy hats, shirts and costumes for your character in the shop.' },
+      { q: () => document.querySelector('.hub-search'), t: 'Find a game', x: 'Search by name, or pick a kind like Action or 2 Player.' },
+      { q: () => $('diceBtn'), t: 'Can\'t decide?', x: 'Roll the dice for a random free game.' },
+      { q: () => $('wheelBtn'), t: 'Free spin every day', x: 'Come back each day and spin the wheel for coins.' },
+      { q: () => $('friendsBtn'), t: 'Play with friends', x: 'Share your friend code to chat and see what they\'re playing.' },
+      { q: () => document.getElementById('dashboardPill'), t: 'Everything else is here', x: 'Your skins, site themes and settings. You can watch this tour again from here too.' }
+    ].filter(s => !s.q || seen(s.q()));
+    function place() {
+      if (!on) return; const s = steps[i], n = s.q && s.q(), W = innerWidth, H = innerHeight;
+      el.classList.toggle('center', !seen(n));
+      if (!seen(n)) { hole.style.cssText = 'left:50%;top:50%;width:0;height:0'; box.style.left = (W - box.offsetWidth) / 2 + 'px'; box.style.top = (H - box.offsetHeight) / 2 + 'px'; return; }
+      const r = n.getBoundingClientRect(), p = 7, bw = box.offsetWidth, bh = box.offsetHeight, top = Math.max(4, r.top - p), bot = Math.min(H - 4, r.bottom + p);
+      hole.style.cssText = 'left:' + (r.left - p) + 'px;top:' + top + 'px;width:' + (r.width + p * 2) + 'px;height:' + (bot - top) + 'px;border-radius:' + Math.min(24, r.height / 2 + p) + 'px';
+      const under = bot + 18 + bh < H - 8, over = top - 18 - bh > 8, y = under ? bot + 18 : over ? top - 18 - bh : H - bh - 12, x = Math.max(12, Math.min(W - bw - 12, r.left + r.width / 2 - bw / 2));
+      box.style.left = x + 'px'; box.style.top = y + 'px'; box.dataset.side = under ? 'under' : over ? 'over' : 'none';
+      box.style.setProperty('--ax', Math.max(22, Math.min(bw - 22, r.left + r.width / 2 - x)) + 'px');
+    }
+    function show(k) {
+      i = k; const s = steps[i], n = s.q && s.q(), last = i === steps.length - 1;
+      $('tourTitle').textContent = s.t; $('tourText').textContent = s.x; $('tourNum').textContent = (i + 1) + ' of ' + steps.length; $('tourBack').hidden = !i; $('tourNext').textContent = !i ? 'Show me' : last ? 'Start playing' : 'Next'; $('tourSkip').hidden = last;
+      if (n) { const r = n.getBoundingClientRect(); if (r.top < 60 && !n.closest('.topbar') || r.bottom > innerHeight) n.scrollIntoView({ block: 'center' }); }
+      place(); $('tourNext').focus({ preventScroll: true });
+    }
+    function start() { if (on || !currentProfile) return; clearInterval(wait); wait = null; back = document.activeElement; window.scrollTo(0, 0); steps = STEPS(); on = true; el.classList.add('open'); show(0); }
+    function stop() { clearInterval(wait); wait = null; if (!on) return; on = false; el.classList.remove('open'); if (back && back.isConnected) back.focus({ preventScroll: true }); }
+    function end() { stop(); window.scrollTo(0, 0); if (currentProfile && currentProfile.tourDue) { delete currentProfile.tourDue; persistProfile(); } }
+    function maybe() { // wait until the games are there and no pop-up is in the way
+      clearInterval(wait); wait = null; if (!currentProfile || !currentProfile.tourDue) return; let n = 0;
+      wait = setInterval(() => {
+        if (!currentProfile) return stop(); n++;
+        const busy = cur || document.querySelector('.hub-modal.open, #shopScreen.open, .skins-page.open, #dropdown.open') || !$('gamesSection').offsetWidth;
+        if (!busy && (games.length || n > 12)) start();
+      }, 500);
+    }
+    $('tourNext').addEventListener('click', () => i < steps.length - 1 ? show(i + 1) : end()); $('tourBack').addEventListener('click', () => show(Math.max(0, i - 1))); $('tourSkip').addEventListener('click', end);
+    document.addEventListener('keydown', e => {
+      if (!on) return; e.stopImmediatePropagation();
+      if (e.key === 'Escape') { e.preventDefault(); end(); } else if (e.key === 'ArrowRight' && i < steps.length - 1) show(i + 1); else if (e.key === 'ArrowLeft' && i) show(i - 1);
+      else if (e.key === 'Tab') { e.preventDefault(); const b = [...box.querySelectorAll('button')].filter(x => !x.hidden), k = b.indexOf(document.activeElement); b[(k + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); }
+    }, true);
+    addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    return { start, stop, maybe };
+  })();
+
+  /* =================== broken game checker (admin) =================== */
+  const Checker = (() => {
+    let run = 0;
+    const late = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
+    // '' = fine. {bad} = broken. {maybe} = couldn't tell. It never downloads a whole game, so it uses almost no data
+    async function test(g) {
+      if (g.type === 'link') {
+        let u; try { u = new URL(/^https?:\/\//i.test(g.link || '') ? g.link : 'https://' + g.link); if (!g.link || !u.hostname.includes('.')) throw 0; } catch (e) { return { bad: 'The link isn\'t a real web address.' }; }
+        if (u.protocol === 'http:' && location.protocol === 'https:') return { bad: 'The link starts with http://, and browsers block that here. Try https:// instead.' };
+        try { await late(fetch(u.href, { mode: 'no-cors', credentials: 'omit', cache: 'no-store' }), 12000); return ''; } catch (e) { return navigator.onLine === false ? { maybe: 'You\'re offline.' } : { maybe: 'The website didn\'t answer. It may be down, gone, or blocked on this computer.' }; }
+      }
+      try {
+        if (FB_ON) {
+          const { st, S } = await fbInit(); if (!g.path || !g.url) return { bad: 'The game file is missing.' };
+          const m = await S.getMetadata(S.ref(st, g.path)); if (!m.size) return { bad: 'The game file is empty.' };
+          if (g.size && m.size !== g.size) return { bad: 'The game file is a different size than when it was added. Upload it again.' };
+        } else { const f = await idbDo('files', 'readonly', s => s.get(g.id)); if (!f) return { bad: 'The game file is missing.' }; if (!f.size) return { bad: 'The game file is empty.' }; }
+      } catch (e) { return e.code === 'storage/object-not-found' ? { bad: 'The game file is missing.' } : { maybe: 'Could not check it: ' + (e.message || 'no answer') }; }
+      if (g.type !== 'zip') return '';
+      let list; // only reads the zip's list of files
+      try { list = await late(openZip(await Games.source(g)), 25000); } catch (e) { return e.message === 'late' || e instanceof TypeError ? { maybe: 'Could not open the file to check it. Try again.' } : { bad: 'The zip won\'t open (' + e.message + ').' }; }
+      return list.some(z => !z.dir && !z.name.startsWith('__MACOSX/') && /\.html?$/i.test(z.name)) ? '' : { bad: 'There is no .html page in the zip.' };
+    }
+    async function go() {
+      const t = ++run, todo = games.slice(), bad = [], maybe = []; let n = 0; $('ckAgain').disabled = true; $('ckList').innerHTML = ''; $('ckBar').hidden = false; $('ckFill').style.width = '0';
+      const say = () => { $('ckMsg').textContent = 'Checking ' + n + ' of ' + todo.length + '…'; $('ckFill').style.width = (todo.length ? n / todo.length * 100 : 100) + '%'; }; say();
+      const queue = todo.slice(); await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length && t === run) { const g = queue.shift(), r = await test(g); if (t !== run) return; if (r && r.bad) bad.push([g, r.bad]); else if (r) maybe.push([g, r.maybe]); n++; say(); } }));
+      if (t !== run) return; $('ckAgain').disabled = false; $('ckBar').hidden = true;
+      const row = ([g, why]) => '<div class="ck-row"><div><b>' + esc(g.name) + '</b><span>' + esc(why) + '</span></div><button type="button" class="gp-btn" data-id="' + esc(g.id) + '">Edit</button></div>', ok = todo.length - bad.length - maybe.length, links = todo.some(g => g.type === 'link');
+      $('ckMsg').textContent = !todo.length ? 'There are no games to check yet.' : !bad.length && !maybe.length ? (todo.length === 1 ? 'Your game looks good!' : 'All ' + todo.length + ' games look good!') : ok + ' of ' + todo.length + (todo.length === 1 ? ' game looks good.' : ' games look good.');
+      $('ckList').innerHTML = (bad.length ? '<h3>Broken (' + bad.length + ')</h3>' + bad.map(row).join('') : '') + (maybe.length ? '<h3>Try these yourself (' + maybe.length + ')</h3>' + maybe.map(row).join('') : '') + (links ? '<p class="ck-note">For link games, this only checks that the website answers. It can\'t see if the game inside works.</p>' : '');
+    }
+    $('ckList').addEventListener('click', e => { const b = e.target.closest('[data-id]'), g = b && games.find(x => x.id === b.dataset.id); if (g) { close(); openEditor(g); } });
+    const close = () => { run++; $('ckModal').classList.remove('open'); };
+    $('ckClose').addEventListener('click', close); $('ckAgain').addEventListener('click', go);
+    return { open() { if (!isAdmin) return; $('ckModal').classList.add('open'); go(); } };
+  })();
+
   /* =================== gift coins (with tax) =================== */
   const GIFT = { tax: 0.10, min: 10, perDay: 5000 };
   const Gifts = (() => {
@@ -6318,6 +6626,8 @@ const HUB_CONFIG = {
     ddRequest: 'M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-7l-5 4v-4H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm7 3v3H8v2h3v3h2v-3h3V9h-3V6z', signOutBtn: 'M4 3h9v2H6v14h7v2H4zm12.5 4.5L21 12l-4.500 4.500-1.400-1.400 2.100-2.100H10v-2h7.200l-2.100-2.100z',
     ddUndo: 'M9 5v4h5a6 6 0 0 1 0 12H8v-2h6a4 4 0 0 0 0-8H9v4L3 10z', ddLimit: 'M12 4a9 9 0 0 0-9 9c0 2.200.8 4.300 2.200 6h13.600A9 9 0 0 0 12 4zm4.600 4.800-3.200 5.200a1.800 1.800 0 1 1-1.600-1z',
     ddSkins: 'M8 3a4 4 0 0 0 8 0l6 4-2.500 4.500L17 10v11H7V10l-2.500 1.500L2 7z',
+    ddSoon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 4h2v5.600l3.700 3.700-1.400 1.400L11 12.400z', ddThemes: 'M12 2C6.500 2 2 6.500 2 12s4.500 10 10 10c1 0 1.800-.8 1.800-1.800 0-.5-.2-.9-.5-1.200-.3-.3-.4-.7-.4-1.100 0-1 .8-1.700 1.700-1.700h2.200A5.200 5.200 0 0 0 22 11c0-5-4.500-9-10-9zM6.500 12a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-4a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3 4a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z',
+    ddTour: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5.500 4.500-3.300 7.700-7.700 3.300 3.300-7.700z', ddCheck: 'M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5zm-1.200 13.500 6-6-1.500-1.500-4.500 4.500-2-2-1.500 1.500z',
     ddMobile: 'M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zm0 3v13h10v-13z', ddStore: 'M4 4h16v6H4zm0 8h16v8H4zm3 3v2h3v-2zM7 6.200v1.600h3V6.200z', ddVote: 'M6 3h12v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15v3h4v3H7v-3h4v-3a5 5 0 0 1-3.700-3H7a4 4 0 0 1-4-4V5h3zM5 7v1a2 2 0 0 0 1 1.700V7zm14 0h-1v2.700A2 2 0 0 0 19 8z', ddLeaderboard: 'M4 20V11h4.500v9zm5.750 0V4h4.500v16zM15.500 20v-6H20v6z', ddLoadBk: 'M12 3l5.700 5.700-1.400 1.400L13 6.800V16h-2V6.800L7.700 10.100 6.300 8.700zM4 15h2v4h12v-4h2v6H4z', ddBackup: 'M11 3h2v9.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.400 3.300 3.300zM4 15h2v4h12v-4h2v6H4z',
     ddSiteStats: 'M3 18l6-7 4 4 6-8 2 1.500L13.200 18 9 13.900 4.500 19.300z', ddAllChats: 'M4 4h16v12H9l-5 4zm3 4v2h10V8zm0 3.500v2h7v-2z', ddAnnounce: 'M3 10v4h3l5 4V6L6 10zm13.500 2A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4z', ddHelpers: 'M12 2l8 3v6c0 5-3.400 9-8 11-4.600-2-8-6-8-11V5zm-1 12.500 5.500-5.500-1.400-1.400L11 11.700 9 9.700l-1.400 1.400z',
     ddRequests: 'M5 3h14v18H5zm3 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z', ddReports: 'M5 3h2v1h11l-2 4 2 4H7v9H5z', ddAppeals: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM5 12a7 7 0 0 1 11.200-5.600l-9.800 9.800A7 7 0 0 1 5 12zm7 7a7 7 0 0 1-4.200-1.400l9.800-9.800A7 7 0 0 1 12 19z'
