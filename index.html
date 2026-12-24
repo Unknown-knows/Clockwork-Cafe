@@ -1041,9 +1041,9 @@
   .gp-frame:fullscreen { max-height:none; aspect-ratio:auto; width:100vw; height:100vh; }
   .gp-frame.fake-fs { position:fixed; inset:0; z-index:2147483000; max-height:none; aspect-ratio:auto; width:100vw; height:100vh; border-radius:0; }
   html.hub-fake-fs, html.hub-fake-fs body { overflow:hidden !important; }
-  /* small exit button: white on dark games, black on light ones (difference blend) */
-  .fs-exit { display:none; position:absolute; right:14px; bottom:14px; z-index:5; width:34px; height:34px; padding:5px; border:none; background:transparent; color:#fff; cursor:pointer; mix-blend-mode:difference; opacity:.9; }
-  .fs-exit svg { width:100%; height:100%; fill:currentColor; display:block; }
+  /* small exit button: white with a dark edge, so it shows on any game. No blend or filter here: those make the browser redo the whole game picture every frame */
+  .fs-exit { display:none; position:absolute; right:14px; bottom:14px; z-index:5; width:34px; height:34px; padding:5px; border:none; background:transparent; color:#fff; cursor:pointer; opacity:.85; }
+  .fs-exit svg { width:100%; height:100%; fill:currentColor; display:block; stroke:rgba(0,0,0,.75); stroke-width:2.500; paint-order:stroke; stroke-linejoin:round; overflow:visible; }
   .fs-exit:hover { opacity:1; }
   .gp-frame:fullscreen .fs-exit, .gp-frame.fake-fs .fs-exit { display:block; }
   .gp-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
@@ -1636,6 +1636,25 @@
   #ckBar { display:block; margin:0 0 10px; } #ckBar[hidden] { display:none; } #ckFill { transition:width .2s; } .ck-list { max-height:50vh; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--wood) transparent; } .ck-list h3 { font:400 18px Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; margin:16px 0 8px; }
   .ck-row { display:flex; align-items:center; gap:12px; background:var(--roast-deep); border-radius:12px; padding:10px 12px 10px 14px; margin-bottom:6px; } .ck-row div { flex:1; min-width:0; } .ck-row b { display:block; color:#fff; font-size:15px; overflow-wrap:anywhere; } .ck-row span { color:var(--foam); font-size:13.5px; line-height:1.4; } .ck-note { font-size:13px; color:var(--foam); margin:12px 0 0; }
   @media (prefers-reduced-motion:reduce) { .tour-hole, .tour-box { transition:none; } }
+  /* while a game is open, nothing behind it is drawn or animated, so the game gets the whole computer */
+  html.hub-playing #gamesSection, html.hub-playing #gamesSection *, html.hub-playing #topbar, html.hub-playing #topbar *, html.hub-playing .stage::before { visibility:hidden !important; animation:none !important; }
+  .game-page:has(.gp-frame:fullscreen) .gp-top, .game-page:has(.gp-frame:fullscreen) .gp-bar, .game-page:has(.gp-frame:fullscreen) .gp-panel ~ *, html.hub-fake-fs :is(.gp-top, .gp-bar, .gp-panel ~ *) { visibility:hidden; }
+  .set-note { display:block; margin-top:3px; font:400 12.5px 'Inter',sans-serif; color:var(--foam); }
+  /* ---- levels ---- */
+  .lvl { display:inline-block; margin-left:7px; padding:2px 7px; border-radius:7px; background:rgba(143,181,115,.2); color:#b9dc9e; font:700 12px/1.35 'Inter',sans-serif; letter-spacing:0; vertical-align:middle; white-space:nowrap; }
+  .lvl-bar { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px; margin-top:7px; } .lvl-bar b { font:700 13px 'Inter',sans-serif; color:#b9dc9e; } .lvl-bar small { font:12px 'Inter',sans-serif; color:var(--foam); white-space:nowrap; } .lvl-bar .st-bar { flex-basis:auto; min-width:40px; }
+  /* ---- progress ---- */
+  .gp-save { margin-left:auto; opacity:.85; } .gp-save:empty { display:none; }
+  .sv-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; } .sv-opt { padding:18px 14px; border-radius:16px; border:2px solid rgba(232,195,158,.28); background:var(--roast-deep); color:var(--foam); cursor:pointer; text-align:left; font:13.5px/1.4 'Inter',sans-serif; } .sv-opt:hover { border-color:var(--caramel); } .sv-opt:focus-visible { outline:2px solid var(--caramel); outline-offset:3px; } .sv-opt b { display:block; margin-bottom:4px; font:400 20px Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; } .sv-opt small { font-size:13.5px; } @media (max-width:480px) { .sv-row { grid-template-columns:1fr; } }
+  /* ---- team goal ---- */
+  .tm-body { display:flex; align-items:center; gap:18px; background:var(--roast-deep); border-radius:18px; padding:16px 18px; } .tm-body[hidden] { display:none; } .tm-hat { flex:none; width:96px; height:120px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; } .tm-hat .avatar-inner { width:64%; height:auto; margin-bottom:-8px; overflow:visible; } .tm-hat .avatar-cloth { overflow:visible; }
+  .tm-info { flex:1; min-width:0; display:grid; gap:8px; font:15px 'Inter',sans-serif; color:var(--cream-txt); } .tm-info b { font:400 22px/1.1 Anton,Impact,sans-serif; letter-spacing:.3px; color:#fff; } .tm-info small { color:var(--foam); font-size:13.5px; } .tm-info .st-bar { display:block; height:12px; border-radius:6px; }
+  .tm-admin { margin-top:18px; } .tm-admin[hidden] { display:none; } .tm-set { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0 12px; }
+  /* ---- updated ---- */
+  .badge.upd { background:var(--sage); color:#fff; } .gp-news { margin-bottom:14px; } .gp-news[hidden] { display:none; } .gp-news small { color:var(--caramel); font-weight:600; font-size:14px; margin-right:6px; }
+  /* ---- pictures ---- */
+  .sh-pic { display:block; width:100%; max-height:44vh; object-fit:contain; border-radius:14px; background:#000; margin-bottom:14px; } .sh-list { max-height:26vh; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--wood) transparent; } .gp-act:disabled { opacity:.4; } .ch-img { display:block; width:100%; max-width:320px; border-radius:10px; margin:5px 0 3px; }
+  .sh-list .fr-btns { margin-left:auto; }
 </style>
 </head>
 <body>
@@ -1755,12 +1774,14 @@
             <button class="gp-act fav" id="gpFav" aria-label="Add to favorites" aria-pressed="false" title="Favorite"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.4 4.5 6.2 4.5c2.3 0 3.8 1.3 4.8 2.8.9-1.5 2.5-2.8 4.8-2.8 3.8 0 5.8 4 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span>Fav</span></button>
             <button class="gp-act up" id="gpLike" aria-label="Thumbs up" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6c-.4.4-.6.9-.6 1.4v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg><span id="gpLikeN">0</span></button>
             <button class="gp-act down" id="gpDislike" aria-label="Thumbs down" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M22 3h-4v12h4V3zM2 14a2 2 0 0 0 2 2h6.3l-1 4.6v.3c0 .4.2.8.4 1.1l1.1 1 6.6-6.6c.4-.4.6-.9.6-1.4V5a2 2 0 0 0-2-2H7c-.8 0-1.5.5-1.8 1.2l-3 7.1c-.1.2-.2.5-.2.7v2z"/></svg><span id="gpDislikeN">0</span></button>
+            <button class="gp-act" id="gpShot" aria-label="Take a picture" title="Take a picture"><svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M9 3.500 7.500 6H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500L15 3.500zM12 8.500a4.700 4.700 0 1 1 0 9.400 4.700 4.700 0 0 1 0-9.400zm0 2a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400z"/></svg></button>
             <button class="gp-act" id="gpTab" aria-label="Open in new tab" title="Open in new tab"><svg viewBox="0 0 24 24"><path d="M14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3h-7zm5 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg></button>
             <button class="gp-act" id="gpFull" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3V3zm11 0h7v7h-3V6h-4V3zM3 14h3v4h4v3H3v-7zm15 4v-4h3v7h-7v-3h4z"/></svg></button>
           </div>
         </div>
       </div>
-      <div class="gp-under"><p class="gp-status" id="gpStatus"></p><button class="gp-report" id="gpReport">Report a problem</button></div>
+      <div class="gp-under"><p class="gp-status" id="gpStatus"></p><p class="gp-status gp-save" id="gpSave" role="status"></p><button class="gp-report" id="gpReport">Report a problem</button></div>
+      <div class="gp-box gp-news" id="gpNews" hidden><h3>What's new</h3><p class="txt"><small id="gpNewsAt"></small> <span id="gpNewsText"></span></p></div>
       <div class="gp-details">
         <div class="gp-box"><h3>Description</h3><p class="txt" id="gpDesc"></p></div>
         <div class="gp-box"><h3>Controls</h3><p class="txt" id="gpControls"></p></div>
@@ -1802,6 +1823,7 @@
       <label class="hub-field"><span>Cost to play (coins, 0 = free)</span><input type="number" id="edCost" min="0" step="50" value="0" placeholder="0"></label>
       <div class="hub-field" id="edSaleBox" hidden><span>Sale (optional)</span>
         <div class="sale-row"><label><input type="number" id="edSalePct" min="0" max="95" step="1" placeholder="0"> % off</label><label>until <input type="datetime-local" id="edSaleUntil"></label></div></div>
+      <label class="hub-field" id="edNewsBox" hidden><span>What's new? (shows an "Updated" tag for a week)</span><input type="text" id="edNews" maxlength="160" placeholder="Added 3 new levels"></label>
       <label class="hub-field"><span>Made by</span><input type="text" id="edBy" maxlength="40" placeholder="C-L-O-C-K Studios"></label>
       <label class="hub-field"><span>About the game</span><textarea id="edDesc" maxlength="1500" placeholder="What is the game about?"></textarea></label>
       <label class="hub-field"><span>Controls</span><textarea id="edControls" maxlength="800" placeholder="Arrow keys – move&#10;Space – jump"></textarea></label>
@@ -2030,6 +2052,28 @@
     <div class="hub-card"><h2 id="ckTitle">Check games</h2><p id="ckMsg" role="status"></p><div class="st-bar" id="ckBar"><i id="ckFill"></i></div>
       <div class="ck-list" id="ckList"></div>
       <div class="hub-actions"><button class="gp-btn" id="ckAgain">Check again</button><button class="gp-btn primary" id="ckClose">Close</button></div></div>
+  </div>
+
+  <!-- which progress -->
+  <div class="hub-modal" id="svModal" role="alertdialog" aria-modal="true" aria-labelledby="svTitle">
+    <div class="hub-card"><h2 id="svTitle">Which progress?</h2><p>You played this game on two computers. Pick the one to keep. The other one goes away.</p>
+      <div class="sv-row"><button type="button" class="sv-opt" id="svUseHere"><b>This computer</b><small id="svHere"></small></button><button type="button" class="sv-opt" id="svUseThere"><b>Your account</b><small id="svThere"></small></button></div></div>
+  </div>
+
+  <!-- team goal -->
+  <div class="hub-modal" id="tmModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
+    <div class="hub-card"><h2 id="tmTitle">Team goal</h2><p id="tmSub"></p>
+      <div class="tm-body" id="tmBody" hidden><div class="tm-hat" id="tmHat"></div><div class="tm-info"><b id="tmName"></b><span class="st-bar"><i id="tmBar"></i></span><span id="tmNum"></span><small id="tmMine"></small></div></div>
+      <form class="tm-admin" id="tmAdmin" hidden><h3 class="ms-h">Admin</h3><label class="hub-check"><input type="checkbox" id="tmOn"> Team goal is on</label>
+        <div class="tm-set"><label class="hub-field"><span>Minutes to reach each week</span><input type="number" id="tmGoal" min="10" step="10"></label><label class="hub-field"><span>Hat</span><select id="tmPick"></select></label></div>
+        <button class="gp-btn" id="tmSave">Save</button></form>
+      <p class="rs-msg" id="tmMsg" role="status"></p><div class="hub-actions"><button type="button" class="gp-btn primary" id="tmClose">Close</button></div></div>
+  </div>
+
+  <!-- game picture -->
+  <div class="hub-modal" id="shModal" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="hub-card"><h2 id="shTitle">Your picture</h2><img class="sh-pic" id="shPic" alt="Picture of your game"><div class="sh-list" id="shList"></div><p class="rs-msg" id="shMsg" role="status"></p>
+      <div class="hub-actions"><button type="button" class="gp-btn" id="shClose">Close</button><button type="button" class="gp-btn primary" id="shSave">Save picture</button></div></div>
   </div>
 
   <!-- ADMIN: mobile games -->
@@ -3450,28 +3494,42 @@ const HUB_CONFIG = {
   };
 
   /* download a game's own file (admin, or the helper who added it). Uses the game's size once from the monthly load. */
+  // 1st way: Firebase hands the file straight to the browser's own downloader (any size, no memory used).
+  // 2nd way: read it here first, then save it. Used when the 1st isn't allowed, or when you press the button again because nothing came
+  const dlTried = new Set();
   async function downloadGame(g, btn) {
     if (!canEdit(g) || !g || g.type === 'link') return;
     const label = btn ? btn.textContent : '', show = t => { if (btn) btn.textContent = t; };
+    const inGame = $('gamePage').classList.contains('open') && !$('editModal').classList.contains('open');
+    const say = (t, bad) => { if (inGame) status(t, bad); else { $('edErr').textContent = bad ? t : ''; } }; // next to the button, where you can see it
     const fname = (g.fileName || (String(g.name || 'game').replace(/[^\w.\- ]+/g, '').trim() || 'game') + (g.type === 'zip' ? '.zip' : '.html'));
-    if (btn) btn.disabled = true;
+    if (btn) btn.disabled = true; say('');
+    const done = t => { show(t); say(t + '. Look in your Downloads folder. Nothing there? Press the button again.'); setTimeout(() => show(label), 4000); };
     try {
-      let blob;
-      if (!FB_ON) { blob = await idbDo('files', 'readonly', s => s.get(g.id)); if (!blob) throw new Error('the game file is missing'); }
+      if (!FB_ON) { const f = await idbDo('files', 'readonly', s => s.get(g.id)); if (!f) throw new Error('the game file is missing'); saveBlob(f, fname); done('Downloaded'); }
       else {
-        const r = await fetch(g.url); if (!r.ok) throw new Error('download failed (' + r.status + ')');
-        const total = Number(r.headers.get('content-length')) || g.size || 0, parts = []; let got = 0;
-        const rd = r.body.getReader();
-        for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) show('Downloading ' + Math.round(got / total * 100) + '%'); }
-        blob = new Blob(parts, { type: g.type === 'zip' ? 'application/zip' : 'text/html' });
-        Usage.add(blob.size).catch(() => {}); // counts toward the monthly game load, like one play
+        let sent = false;
+        if (!dlTried.has(g.id) && g.path) {
+          dlTried.add(g.id); show('Starting…');
+          try { // "attachment" tells the browser to save the file instead of opening it. Playing the game isn't affected
+            const { st, S } = await fbInit(), safe = fname.replace(/[^\x20-\x7e]|["\\]/g, '_');
+            await S.updateMetadata(S.ref(st, g.path), { contentDisposition: 'attachment; filename="' + safe + '"; filename*=UTF-8\'\'' + encodeURIComponent(fname).replace(/['()*]/g, c => '%' + c.charCodeAt(0).toString(16)) });
+            const f = document.createElement('iframe'); f.hidden = true; f.src = g.url + (g.url.includes('?') ? '&' : '?') + 'dl=' + Date.now(); document.body.appendChild(f); setTimeout(() => f.remove(), 10 * 60000);
+            sent = true; Usage.count(g); done('Download started');
+          } catch (e) { if (e.code === 'storage/object-not-found') throw new Error('the game file is missing from Firebase. Upload it again with Edit game'); console.warn('direct download', e); }
+        }
+        if (!sent) {
+          const total = g.size || 0, step = 8e6, src = remoteSource(g.url, total); let blob; show('Downloading…');
+          if (total > step) { const parts = []; for (let a = 0; a < total; a += step) { parts.push(await src.read(a, Math.min(total, a + step))); show('Downloading ' + Math.min(100, Math.round((a + step) / total * 100)) + '%'); } blob = new Blob(parts); }
+          else blob = await src.whole();
+          dlTried.delete(g.id); Usage.count(g); // counts toward the monthly game load, like one play
+          saveBlob(new Blob([blob], { type: g.type === 'zip' ? 'application/zip' : 'application/octet-stream' }), fname); done('Downloaded');
+        }
       }
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-      show('Downloaded'); setTimeout(() => show(label), 1500);
-    } catch (e) { show(label); note('Could not download: ' + e.message); }
+    } catch (e) { show(label); say('Could not download: ' + (e.message === 'Failed to fetch' ? 'the browser was blocked from getting the file' : e.message) + '.', true); }
     if (btn) btn.disabled = false;
   }
+  function saveBlob(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 60000); }
   const blobSource = b => ({ size: b.size, read: async (a, z) => b.slice(a, z), whole: async () => b });
   // reads parts of an online file with Range requests; falls back to one full download
   function remoteSource(url, size) {
@@ -3657,7 +3715,40 @@ const HUB_CONFIG = {
     });
     window.__hubTestFreeze = () => { freeze(); showPaused(); };
   }
-  const FREEZE_TAG = () => '<scr' + 'ipt>(' + freezeKit.toString() + ')(60000);</scr' + 'ipt>';
+  // also inside every game page: tells the site which save data belongs to this game, and can take a picture of it
+  function gameKit() {
+    if (window.__hubKit) return; window.__hubKit = 1;
+    let host = null; try { host = window.parent !== window ? window.parent : window.opener; void host.__hubKey; } catch (e) { host = null; }
+    try {
+      const P = Storage.prototype, L = window.localStorage;
+      ['getItem', 'setItem', 'removeItem'].forEach(n => { const o = P[n]; P[n] = function (k) { if (this === L) try { host.__hubKey(String(k)); } catch (e) {} return o.apply(this, arguments); }; });
+      const clr = P.clear; P.clear = function () { let mine = null; if (this === L) try { mine = host.__hubMine(); } catch (e) {} if (mine) mine.forEach(k => L.removeItem(k)); else clr.call(this); }; // a game's "clear" only clears that game
+    } catch (e) {}
+    let want = null; const raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = cb => raf(t => { cb(t); if (want) shoot(); }); // right after the game draws, while the picture is still there
+    function all(doc, ox, oy, out) {
+      for (const e of doc.querySelectorAll('canvas, iframe')) {
+        const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40) continue;
+        if (e.tagName === 'CANVAS') { if (e.width && e.height && getComputedStyle(e).visibility !== 'hidden') out.push([e, r.left + ox, r.top + oy, r.width, r.height]); }
+        else try { all(e.contentDocument, r.left + ox, r.top + oy, out); } catch (x) {}
+      }
+      return out;
+    }
+    function shoot() {
+      const done = want; want = null;
+      try {
+        const cs = all(document, 0, 0, []); if (!cs.length) return done(null);
+        const m = cs.reduce((a, b) => b[3] * b[4] > a[3] * a[4] ? b : a), [, X, Y, W, H] = m, k = Math.min(2, 960 / W), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+        c.width = Math.round(W * k); c.height = Math.round(H * k);
+        const bg = getComputedStyle(document.body || document.documentElement).backgroundColor; g.fillStyle = /^rgba\(.*, 0\)$|transparent/.test(bg) ? '#000' : bg; g.fillRect(0, 0, c.width, c.height);
+        cs.forEach(([e, x, y, w, h]) => g.drawImage(e, (x - X) * k, (y - Y) * k, w * k, h * k));
+        const d = g.getImageData(0, 0, c.width, c.height).data; let same = true; for (let i = 4 * 97; i < d.length; i += 4 * 97) if (Math.abs(d[i] - d[0]) + Math.abs(d[i + 1] - d[1]) + Math.abs(d[i + 2] - d[2]) > 6) { same = false; break; }
+        done(same ? null : c.toDataURL('image/jpeg', 0.85));
+      } catch (e) { done(null); }
+    }
+    window.__hubShot = () => new Promise(ok => { want = ok; setTimeout(() => { if (want === ok) shoot(); }, 700); });
+  }
+  const FREEZE_TAG = () => '<scr' + 'ipt>(' + freezeKit.toString() + ')(60000);(' + gameKit.toString() + ')();</scr' + 'ipt>';
   function withFreeze(html) {
     const m = /<head[^>]*>/i.exec(html);
     if (m) return html.slice(0, m.index + m[0].length) + FREEZE_TAG() + html.slice(m.index + m[0].length);
@@ -3872,6 +3963,7 @@ const HUB_CONFIG = {
     if (cur.tabOnly) { closeTab(); tabOnlyCover(); return; }
     closeTab();
     path = path || curStart;
+    if (!(await Saves.begin(cur))) return;
     if (cur.intro && !introPlayed) { introPlayed = true; if (!(await playIntro('frame'))) return; }
     coverMsg(cur.name, landText(cur), false, true, 'Starting…');
     status('Loading the game…');
@@ -3910,6 +4002,7 @@ const HUB_CONFIG = {
     stopFrame(); tab = w;
     coverMsg(cur.name, 'Playing in the other tab. Close that tab, or press Play to play on this page instead.', true, false, landNote(cur));
     status('Opening ' + cur.name + ' in a new tab…');
+    if (!(await Saves.begin(cur)) || w.closed) return;
     if (cur.intro && !introPlayed) { introPlayed = true; if (!(await playIntro(w)) || w.closed) return; }
     try { await tabShow(curStart); status('Playing in a new tab. You still earn coins while that tab is open and in front.'); Coins.start('tab'); }
     catch (e) { status('Could not open the new tab: ' + e.message, true); }
@@ -4159,12 +4252,13 @@ const HUB_CONFIG = {
     $('cardBackName').textContent = g.name;
     Card.reset();
     $('gpCoverBg').style.backgroundImage = g.thumb ? 'url("' + g.thumb + '")' : 'none';
+    paintNews(g); $('gpShot').hidden = g.type === 'link';
     Votes.show(g); paintFav(); Comments.show(g);
     const d = $('gpDesc'), c = $('gpControls');
     d.textContent = g.desc || 'No description yet.'; d.classList.toggle('muted', !g.desc);
     c.textContent = g.controls || 'No controls listed yet.'; c.classList.toggle('muted', !g.controls);
     $('gpAdmin').hidden = !canEdit(g); $('gpDownload').hidden = g.type === 'link';
-    $('gamePage').classList.add('open'); document.body.style.overflow = 'hidden'; Music.duck(true);
+    $('gamePage').classList.add('open'); document.documentElement.classList.add('hub-playing'); document.body.style.overflow = 'hidden'; Music.duck(true);
     try { if (!(history.state && history.state.hubGame)) history.pushState({ hubGame: g.id }, ''); } catch (e) {}
     $('gamePage').scrollTop = 0;
     Coins.resetSession(); introPlayed = false;
@@ -4185,9 +4279,9 @@ const HUB_CONFIG = {
   }
   function closeGame(fromHistory) {
     if (fromHistory !== true) { try { if (history.state && history.state.hubGame) { history.back(); return; } } catch (e) {} }
-    loadToken++; Coins.stop(true); closeTab(); stopFrame(); resetEngine();
+    loadToken++; Coins.stop(true); closeTab(); stopFrame(); Saves.end(); Team.flush(true); resetEngine();
     exitFs();
-    $('gamePage').classList.remove('open'); document.body.style.overflow = ''; Music.duck(false);
+    $('gamePage').classList.remove('open'); document.documentElement.classList.remove('hub-playing'); document.body.style.overflow = ''; Music.duck(false);
     if ($('gamesSection').classList.contains('show')) renderGrid(); // fresh play counts, recent row
     Card.sleep();
     cur = null; Comments.hide();
@@ -4227,10 +4321,13 @@ const HUB_CONFIG = {
       return topLeft && small ? { x: best.left, y: best.top, w: best.width, h: best.height } : null;
     } catch (e) { return null; }
   }
+  // Settings → Smooth full screen: the game keeps drawing at its normal size and the picture is stretched, so full screen costs the computer nothing extra
+  const smoothFs = () => { try { return localStorage.getItem('hub-smooth-fs') === '1'; } catch (e) { return false; } };
   function afterFsEnter() {
     clearTimeout(fsTimer);
     if (cover.hidden === false) return; // still on the Play screen: nothing to zoom
     if (curLink) { if (fsBase) zoomFit({ x: 0, y: 0, w: fsBase.w, h: fsBase.h, frameW: fsBase.w, frameH: fsBase.h }); return; }
+    if (smoothFs() && fsBase) { zoomFit({ x: 0, y: 0, w: fsBase.w, h: fsBase.h, frameW: fsBase.w, frameH: fsBase.h }); return; }
     fsTimer = setTimeout(() => { const box = isFs() && gameStayedSmall(); if (box) zoomFit(box); }, 900);
   }
   const isFs = () => document.fullscreenElement === fsBox || fsBox.classList.contains('fake-fs');
@@ -4282,7 +4379,7 @@ const HUB_CONFIG = {
       if (mode === 'tab' && (!tab || tab.closed)) { mode = null; if (cur && cur.tabOnly) tabOnlyCover(); else coverMsg(cur ? cur.name : 'Game', landText(cur || {}), true, false, 'The game tab was closed'); status(''); }
       if (!on) return;
       const sec = dt / 1000, s = pst();
-      s.playSec += sec; s.perGame[cur.id] = (s.perGame[cur.id] || 0) + sec; weekSec().sec += sec;
+      s.playSec += sec; s.perGame[cur.id] = (s.perGame[cur.id] || 0) + sec; weekSec().sec += sec; Team.tick(sec);
       if (pendGame && pendGame !== cur.id) flushTime(); pendGame = cur.id; pendSec += sec;
       carry += dt * perMs * (isGotd(cur) ? 2 : 1);
       const whole = Math.floor(carry);
@@ -4299,7 +4396,7 @@ const HUB_CONFIG = {
       flushTime();
       if (!sinceSave) { if (typeof persistProfile === 'function') persistProfile(); return; } // keeps play time too
       const n = sinceSave; sinceSave = 0;
-      pop('+' + n);
+      pop('+' + n); Levels.check(); Team.flush(false);
       if (typeof persistProfile === 'function') persistProfile();
       checkAch();
     }
@@ -4890,6 +4987,7 @@ const HUB_CONFIG = {
     $('edIntro').checked = !!(g && g.intro); $('edTabOnly').checked = !!(g && g.tabOnly); $('edMobile').checked = !!(g && g.mobile);
     $('edName').value = g ? g.name : ''; $('edBy').value = g ? g.by || '' : ''; $('edDesc').value = g ? g.desc || '' : ''; $('edControls').value = g ? g.controls || '' : '';
     setThumbPrev(g && g.thumb); setEdFile(file || null);
+    $('edNewsBox').hidden = !g; $('edNews').value = '';
     $('edQueueNote').hidden = true; $('edDelete').hidden = !g; $('edDownload').hidden = !g || g.type === 'link';
     $('edProg').style.display = 'none'; $('edProg').firstElementChild.style.width = '0';
     $('edSave').disabled = false; edErr('');
@@ -4949,6 +5047,7 @@ const HUB_CONFIG = {
     if (!edGame && !edFile && !link) { edErr('Drop a .zip or .html file, or paste a game link.'); return; }
     const meta = { ...(edGame || {}), link: edFile ? '' : (link || (edGame && edGame.link) || ''), name, cat: $('edCat').value, cost: Math.max(0, Math.floor(Number($('edCost').value) || 0)), intro: $('edIntro').checked, tabOnly: $('edTabOnly').checked, mobile: $('edMobile').checked, by: $('edBy').value.trim(), desc: $('edDesc').value.trim(), controls: $('edControls').value.trim() };
     if (edThumb !== undefined) meta.thumb = edThumb || '';
+    const news = $('edNews').value.trim(); if (edGame && (edFile || news)) { meta.verAt = Date.now(); meta.news = news; }
     delete meta._L;
     if (!edGame) meta.owner = myUid();
     if (!edGame) meta.layout = pendingSpot || { x: 0, y: games.reduce((m, x) => Math.max(m, x._L ? x._L.y + x._L.h + 0.03 : 0), 0), w: 0.3, h: snap(0.3 * 462 / 457) };
@@ -4965,7 +5064,7 @@ const HUB_CONFIG = {
       if (!edGame && edTotal) edAdded++;
       closeEditor();
       await loadGames();
-      if (cur && cur.id === saved.id) { const g = games.find(x => x.id === saved.id); if (g) { cur = g; $('gpTitle').textContent = g.name; $('gpBy').textContent = g.by ? 'BY: ' + g.by : ''; $('gpDesc').textContent = g.desc || 'No description yet.'; $('gpControls').textContent = g.controls || 'No controls listed yet.'; } }
+      if (cur && cur.id === saved.id) { const g = games.find(x => x.id === saved.id); if (g) { cur = g; paintNews(g); $('gpTitle').textContent = g.name; $('gpBy').textContent = g.by ? 'BY: ' + g.by : ''; $('gpDesc').textContent = g.desc || 'No description yet.'; $('gpControls').textContent = g.controls || 'No controls listed yet.'; } }
     } catch (err) {
       edErr('Could not save: ' + (err.code === 'storage/unauthorized' || err.code === 'permission-denied' ? 'not allowed — check that you are signed in as the admin and the Firebase rules are set.' : err.message));
     }
@@ -5029,8 +5128,8 @@ const HUB_CONFIG = {
     isHelper = false;
     if (!isAdmin) Helpers.list().then(l => { const v = FB_ON ? !!(fb && fb.auth.currentUser && fb.auth.currentUser.emailVerified) : true; isHelper = v && l.includes(email); if (isHelper) renderGrid(); paintHelperBox(); }).catch(() => {});
     $('gamesSection').classList.add('show');
-    Themes.apply(currentProfile && currentProfile.theme); dailyBonus(); ensureLbItem(); Controls.load(); loadSales().then(() => renderGrid()); paintWheelBtn(); paintFriendBadge(); Bell.paint(); Gifts.claim(); Announce.load();
-    if (!window.__giftPoll) window.__giftPoll = setInterval(() => { if (currentProfile && !document.hidden) { Gifts.claim(); paintFriendBadge(); Announce.load(); Live.load(); } }, 60000);
+    Levels.check(); Levels.paint(); Team.load(true); Themes.apply(currentProfile && currentProfile.theme); dailyBonus(); ensureLbItem(); Controls.load(); loadSales().then(() => renderGrid()); paintWheelBtn(); paintFriendBadge(); Bell.paint(); Gifts.claim(); Announce.load();
+    if (!window.__giftPoll) window.__giftPoll = setInterval(() => { if (currentProfile && !document.hidden) { Gifts.claim(); paintFriendBadge(); Announce.load(); Live.load(); Team.load(); } }, 60000);
     Tour.maybe();
     note(isAdmin && !FB_ON ? 'Admin: Firebase isn\'t connected yet, so games you add are only saved on this computer.' : '');
     loadGames();
@@ -5038,7 +5137,7 @@ const HUB_CONFIG = {
   async function onSignOut() {
     closeGame(); isAdmin = false; isHelper = false; paintHelperBox(); $('gamesSection').classList.remove('show'); paintBoard();
     $('bellBtn').hidden = true; $('bellPop').hidden = true; $('wheelBtn').hidden = true; $('annBar').hidden = true; Themes.apply(null); Live.clear(); Tour.stop();
-    if (FB_ON) { try { const { auth, A } = await fbInit(); await A.signOut(auth); } catch (e) {} }
+    if (FB_ON) { try { const { auth, A } = await fbInit(); await Saves.done(4000); await A.signOut(auth); } catch (e) {} }
   }
   async function start() {
     if (!FB_ON) { window.__startSession && window.__startSession(); return; }
@@ -5082,7 +5181,7 @@ const HUB_CONFIG = {
   const THUMB_SVG = '<svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6c-.4.4-.6.9-.6 1.4v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>';
   function badgesHtml(g) {
     const st = statsMap[g.id] || {}, isNew = g.createdAt && Date.now() - g.createdAt < 7 * 864e5, n = st.plays || 0, v = (st.up || 0) + (st.down || 0);
-    return (isNew ? '<span class="badge new">NEW</span>' : '') + (n ? '<span class="badge plays">' + PLAY_SVG + fmtN(n) + '</span>' : '') +
+    return (isNew ? '<span class="badge new">NEW</span>' : g.verAt && Date.now() - g.verAt < 7 * 864e5 ? '<span class="badge new upd">Updated</span>' : '') + (n ? '<span class="badge plays">' + PLAY_SVG + fmtN(n) + '</span>' : '') +
       (v && !(g.cost > 0) ? '<span class="badge likes">' + THUMB_SVG + Math.round((st.up || 0) / v * 100) + '%</span>' : '') +
       (isGotd(g) ? '<span class="badge gotd" title="Game of the day: 2× coins" aria-label="Game of the day, 2 times coins">' + SVG.star + '</span>' : '') +
       (Gotw.is(g) ? '<span class="badge gotw" title="Game of the week: picked by players" aria-label="Game of the week">' + SVG.trophy + '</span>' : '') + Live.badge(g);
@@ -5217,6 +5316,8 @@ const HUB_CONFIG = {
     const sk = document.createElement('button'); sk.type = 'button'; sk.className = 'dropdown-item'; sk.id = 'ddSkins'; sk.textContent = 'My skins';
     const th = document.createElement('button'); th.type = 'button'; th.className = 'dropdown-item'; th.id = 'ddThemes'; th.textContent = 'Site themes';
     const tr = document.createElement('button'); tr.type = 'button'; tr.className = 'dropdown-item'; tr.id = 'ddTour'; tr.textContent = 'Site tour';
+    const tm = document.createElement('button'); tm.type = 'button'; tm.className = 'dropdown-item'; tm.id = 'ddTeam'; tm.textContent = 'Team goal';
+    lbItem.after(tm); tm.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Team.open(); });
     lbItem.after(tr); tr.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Tour.start(); });
     lbItem.after(th); th.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Themes.open(); });
     lbItem.after(sk); sk.addEventListener('click', () => { document.getElementById('dropdown').classList.remove('open'); Skins.open(); });
@@ -5380,11 +5481,17 @@ const HUB_CONFIG = {
     if (!fresh.length) return;
     fresh.forEach(a => have.push(a.id));
     persistProfile();
-    fresh.forEach((a, i) => setTimeout(() => achToast(a), i * 1600));
+    fresh.forEach(a => achToast(a));
   }
-  function achToast(a) {
+  let toastFree = 0;
+  function achToast(a, small) { // one at a time, never on top of each other
+    const wait = toastFree - Date.now(); toastFree = Math.max(Date.now(), toastFree) + 1900;
+    if (wait > 0) { setTimeout(() => showToast(a, small), wait); return; } showToast(a, small);
+  }
+  function showToast(a, small) {
+    document.querySelectorAll('.ach-toast').forEach(x => x.remove());
     const t = document.createElement('div'); t.className = 'ach-toast';
-    t.innerHTML = '<span class="ach-ico">' + achIcon(a) + '</span><div><small>Achievement unlocked</small><b>' + esc(a.name) + '</b></div>';
+    t.innerHTML = '<span class="ach-ico">' + achIcon(a) + '</span><div><small>' + (small || 'Achievement unlocked') + '</small><b>' + esc(a.name) + '</b></div>';
     document.body.appendChild(t); setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3800);
   }
 
@@ -5467,7 +5574,7 @@ const HUB_CONFIG = {
   $('msBody').addEventListener('click', e => pickTitle(e.target.closest('[data-title]')));
   $('msBody').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const el = e.target.closest('[data-title]'); if (el) { e.preventDefault(); pickTitle(el); } } });
   const titleName = id => { const a = id && ACH.find(x => x.id === id); return a ? a.name : ''; };
-  const titleHtml = c => { const t = titleName(c && c.title); return t ? '<small class="p-title">' + esc(t) + '</small>' : ''; };
+  const titleHtml = c => { const t = titleName(c && c.title); return Levels.chip(c) + (t ? '<small class="p-title">' + esc(t) + '</small>' : ''); };
   const tile = (label, val) => '<div class="ms-tile"><b>' + esc(val) + '</b><small>' + esc(label) + '</small></div>';
   $('msClose').addEventListener('click', () => $('msModal').classList.remove('open'));
 
@@ -5712,7 +5819,7 @@ const HUB_CONFIG = {
     let p = null; try { p = await getPlayer(id); } catch (e) {}
     if (!p) { $('pcName').textContent = 'Player not found'; return; }
     const c = p.card || {}, online = c.seen && Date.now() - c.seen < 3 * 60000, k = weekKey();
-    $('pcName').innerHTML = esc(p.name || 'Player') + (titleName(c.title) ? '<span class="pc-title">' + esc(titleName(c.title)) + '</span>' : '');
+    $('pcName').innerHTML = esc(p.name || 'Player') + Levels.chip(c) + (titleName(c.title) ? '<span class="pc-title">' + esc(titleName(c.title)) + '</span>' : '');
     $('pcBody').innerHTML = '<div class="pc-wrap"><div class="pc-avatar" id="pcAvatar"></div><div class="pc-info">' +
       '<p class="pc-status' + (online ? ' on' : '') + '">' + (online ? (c.now ? 'Playing ' + esc(c.now) : 'Online') : 'Offline') + '</p>' +
       '<div class="ms-tiles pc-tiles">' + tile('Coins', fmtN(Math.floor(p.coins || 0))) + tile('Play time', fmtTime(c.playSec)) + tile('This week', fmtTime((p.wk && p.wk[k]) || 0)) + tile('Achievements', (c.ach || 0) + ' / ' + ACH.length) + '</div>' +
@@ -5867,10 +5974,10 @@ const HUB_CONFIG = {
     const pairOf = (a, b) => [a, b].sort().join('_');
     const L = { get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
     let unsub = null, poll = null, lastSent = 0;
-    async function send(other, otherName, text) {
+    async function send(other, otherName, text, img) {
       const me = myId(), pair = pairOf(me, other); text = clean(String(text).trim()).slice(0, 300);
       if (!text) return; if (Date.now() - lastSent < 800) throw new Error('Slow down a little.'); lastSent = Date.now();
-      const msg = { from: me, name: String((currentProfile && currentProfile.name) || 'Player').slice(0, 24), text, at: Date.now() };
+      const msg = { from: me, name: String((currentProfile && currentProfile.name) || 'Player').slice(0, 24), text, at: Date.now(), ...(img ? { img } : {}) };
       const meta = { users: pair.split('_'), names: { [me]: msg.name, [other]: String(otherName || '').slice(0, 24) }, last: text.slice(0, 80), lastFrom: me, at: msg.at };
       if (FB_ON) { const { db, F } = await fbInit(); await F.addDoc(F.collection(db, 'chats', pair, 'msgs'), msg); await F.setDoc(F.doc(db, 'chats', pair), meta, { merge: true }); return; }
       const msgs = L.get('hub-chat-' + pair) || []; msgs.push({ ...msg, id: newId() }); L.set('hub-chat-' + pair, msgs.slice(-200));
@@ -5918,7 +6025,7 @@ const HUB_CONFIG = {
     Chat.watch(pair, (msgs, err) => {
       if (err) { $('chList').innerHTML = '<p class="ap-empty">Could not load chat: ' + esc(err.message) + '</p>'; return; }
       const me = myId(), box = $('chList'), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
-      box.innerHTML = msgs.length ? msgs.map(m => '<div class="ch-msg' + (m.from === me ? ' mine' : '') + '"><small>' + esc(m.name || '') + ' · ' + new Date(m.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</small><p>' + esc(m.text) + '</p>' +
+      box.innerHTML = msgs.length ? msgs.map(m => '<div class="ch-msg' + (m.from === me ? ' mine' : '') + '"><small>' + esc(m.name || '') + ' · ' + new Date(m.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</small>' + (Shots.ok(m.img) ? '<img class="ch-img" src="' + m.img + '" alt="Game picture">' : '') + '<p>' + esc(m.text) + '</p>' +
         (isAdmin ? '<button class="ch-del" data-id="' + esc(m.id) + '" title="Delete message">Delete</button>' : '') + '</div>').join('') : '<p class="ap-empty">' + (pairForAdmin ? 'No messages.' : 'Say hi!') + '</p>';
       if (atBottom || msgs.length < 20) box.scrollTop = box.scrollHeight;
       if (!pairForAdmin) { Chat.markRead(pair); paintFriendBadge(); }
@@ -5992,6 +6099,7 @@ const HUB_CONFIG = {
       if (!x) return;
       if (x.kind === 'game') { const g = games.find(g => g.id === x.gid); if (g) openGame(g); }
       else if (x.kind === 'vote') Gotw.open();
+      else if (x.kind === 'team') Team.open();
       else if (x.kind === 'friend') openFriends();
       else if (x.kind === 'gift' && x.from) openPlayerCard(x.from);
     });
@@ -6000,7 +6108,7 @@ const HUB_CONFIG = {
   const BELL_ICON = {
     game: SVG.play,
     gift: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2A3 3 0 0 0 12 4.4 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1zm6 0h-1V6a1 1 0 1 1 1 1zM5 13v7a1 1 0 0 0 1 1h5v-8zm8 8h5a1 1 0 0 0 1-1v-7h-6z"/></svg>',
-    friend: SVG.friends, vote: SVG.trophy,
+    friend: SVG.friends, vote: SVG.trophy, team: SVG.star,
     announce: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l5 4V6L6 10zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>'
   };
   SVG.gift = BELL_ICON.gift;
@@ -6539,6 +6647,190 @@ const HUB_CONFIG = {
     return { open() { if (!isAdmin) return; $('ckModal').classList.add('open'); go(); } };
   })();
 
+  /* =================== game progress saved to your account =================== */
+  // A game saves in this browser (localStorage, or /idbfs for Unity games). While you play we learn which of that belongs to the game,
+  // keep a copy per player on this computer (IndexedDB), and put a copy in players/<uid>/saves/<game> so it follows you to other computers.
+  const Saves = (() => {
+    const isHub = k => /^(hub-|player-profile|qbit-dark|firebase:|firestore_|__sak)/.test(k), MAX = 700000, FILE_MAX = 400000;
+    let S = null, busy = Promise.resolve(true), asked = null;
+    window.__hubKey = k => { if (S && !isHub(k)) S.keys.add(k); };
+    window.__hubMine = () => S ? [...S.keys] : null;
+    const jget = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || '') || d; } catch (e) { return d; } }, jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const allKeys = () => { const o = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!isHub(k)) o.push(k); } return o; };
+    const sid = (u, g) => 'save|' + u + '|' + g, stashGet = id => idbDo('files', 'readonly', s => s.get(id)).catch(() => null), stashPut = (id, v) => idbDo('files', 'readwrite', s => s.put(v, id)).catch(() => {});
+    const b64 = async blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(blob); }), unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+    const pack = async t => b64(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).blob()), unpackTxt = async t => new Response(new Blob([unb64(t)]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    /* Unity's files */
+    async function fsOpen(make) {
+      if (!indexedDB.databases) return null; if (!make && !(await indexedDB.databases()).some(d => d.name === '/idbfs')) return null;
+      return new Promise(ok => { const r = make ? indexedDB.open('/idbfs', 21) : indexedDB.open('/idbfs');
+        r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('FILE_DATA')) r.result.createObjectStore('FILE_DATA').createIndex('timestamp', 'timestamp', { unique: false }); };
+        r.onsuccess = () => { if (r.result.objectStoreNames.contains('FILE_DATA')) ok(r.result); else { r.result.close(); ok(null); } }; r.onerror = () => ok(null); r.onblocked = () => ok(null); });
+    }
+    async function fsAll() { // path → { t, mode, c }
+      const m = new Map(); let db = null; try { db = await fsOpen(false); if (!db) return m;
+        await new Promise((ok, no) => { const q = db.transaction('FILE_DATA', 'readonly').objectStore('FILE_DATA').openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return ok(); const v = c.value || {}; m.set(String(c.key), { t: +new Date(v.timestamp || 0), mode: v.mode, c: v.contents || null }); c.continue(); }; q.onerror = () => no(q.error); });
+      } catch (e) {} if (db) db.close(); return m;
+    }
+    async function fsWrite(list, del) {
+      if (!list.length && !del.length) return; const db = await fsOpen(true); if (!db) return;
+      await new Promise(ok => { const t = db.transaction('FILE_DATA', 'readwrite'), o = t.objectStore('FILE_DATA'); del.forEach(p => o.delete(p)); list.forEach(([p, f]) => o.put({ timestamp: new Date(f.t), mode: f.mode, ...(f.b == null ? {} : { contents: unb64(f.b) }) }, p)); t.oncomplete = t.onerror = t.onabort = () => ok(); }); db.close();
+    }
+    /* take a copy of what this game has saved */
+    async function grab(s) {
+      const now = new Set(allKeys()); now.forEach(k => { if (s.base.get(k) !== localStorage.getItem(k)) s.keys.add(k); });
+      const ls = {}; [...s.keys].sort().forEach(k => { const v = localStorage.getItem(k); if (v != null) ls[k] = v; });
+      const f = await fsAll(), fs = [];
+      for (const [p, v] of [...f].sort((a, b) => a[0] < b[0] ? -1 : 1)) { const old = s.fbase.get(p); if (!s.paths.has(p) && old === v.t) continue; if (v.c && v.c.length > FILE_MAX) continue; s.paths.add(p); fs.push([p, { t: v.t, mode: v.mode, b: v.c ? await b64(new Blob([v.c])) : null }]); }
+      return Object.keys(ls).length || fs.length ? JSON.stringify({ ls, fs }) : '';
+    }
+    async function apply(d, extraKeys = [], extraPaths = []) { // put a copy back, replacing this game's old data
+      const o = JSON.parse(d), keep = new Set(o.fs.map(x => x[0]));
+      extraKeys.forEach(k => { if (!(k in o.ls) && !isHub(k)) localStorage.removeItem(k); });
+      for (const k in o.ls) if (!isHub(k)) localStorage.setItem(k, o.ls[k]);
+      await fsWrite(o.fs, extraPaths.filter(p => !keep.has(p)));
+    }
+    /* the account copy */
+    const ref = async s => { const { db, F } = await fbInit(); return { F, r: F.doc(db, 'players', s.uid, 'saves', s.gid) }; };
+    async function cloudGet(s) { if (!FB_ON) return null; const { F, r } = await ref(s), d = await F.getDoc(r); if (!d.exists()) return null; const x = d.data(); return { at: x.at, d: await unpackTxt(x.d) }; }
+    const say = t => { $('gpSave').textContent = t || ''; };
+    async function save(s, push) {
+      const d = await grab(s); if (!d) return; const ch = d !== s.last;
+      if (ch) { s.last = d; s.dirty = true; s.at = Date.now(); s.show = true; }
+      if (ch) { const map = jget('hub-save-keys', {}); s.keys.forEach(k => { map[k] = s.gid; }); jset('hub-save-keys', map); const own = jget('hub-save-owner', {}); own[s.gid] = s.uid; jset('hub-save-owner', own); }
+      if (push && s.dirty && FB_ON && !s.off) {
+        try {
+          const z = await pack(d); if (z.length > MAX) { s.off = true; if (s === S) say('This game\'s save is too big for your account. It\'s still saved on this computer.'); }
+          else { const at = Date.now(), { F, r } = await ref(s); await F.setDoc(r, { d: z, at }); s.cloudAt = at; s.dirty = false; if (s === S) say('Progress saved to your account'); }
+        } catch (e) { console.warn('progress', e); if (e.code === 'permission-denied') { s.off = true; if (s === S && isAdmin) say('Progress can\'t be saved to accounts yet. Publish the new Firebase rules.'); } }
+      }
+      if (ch || push) await stashPut(s.id, { d: s.last, at: s.at, cloudAt: s.cloudAt, dirty: s.dirty, keys: [...s.keys], paths: [...s.paths] });
+    }
+    const one = (s, push) => { busy = busy.then(() => save(s, push)).catch(e => console.warn('progress', e)).then(() => true); return busy; };
+    const when = t => t ? new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'not sure when';
+    function ask(here, there) { // both computers have progress: the player picks
+      return new Promise(ok => { $('svHere').textContent = 'Last played: ' + when(here); $('svThere').textContent = 'Last saved: ' + when(there); $('svModal').classList.add('open'); asked = v => { asked = null; $('svModal').classList.remove('open'); ok(v); }; });
+    }
+    $('svUseHere').addEventListener('click', () => asked && asked('here')); $('svUseThere').addEventListener('click', () => asked && asked('there'));
+    // before the first frame of a game: bring in this player's newest progress. false = the game was closed meanwhile
+    async function begin(g) {
+      if (S && S.gid === g.id && S.on) return cur === g;
+      if (g.type === 'link' || !myId()) return true;
+      const wait = busy; await wait; if (cur !== g) return false;
+      const s = { gid: g.id, uid: myId(), id: sid(myId(), g.id), keys: new Set(), paths: new Set(), last: '', at: 0, cloudAt: 0, dirty: false, on: true };
+      try {
+        const mine = await stashGet(s.id), owner = jget('hub-save-owner', {})[g.id], map = jget('hub-save-keys', {}); let cloud = null;
+        try { cloud = await Promise.race([cloudGet(s), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 6000))]); } catch (e) { s.off = e.code === 'permission-denied'; if (!s.off) s.noPush = true; console.warn('progress', e); if (s.off && isAdmin) say('Progress can\'t be saved to accounts yet. Publish the new Firebase rules.'); }
+        if (cur !== g) return false;
+        let d = '', ek = [], ep = [];
+        if (mine) { (mine.keys || []).forEach(k => s.keys.add(k)); (mine.paths || []).forEach(p => s.paths.add(p)); s.last = mine.d; s.at = mine.at; s.cloudAt = mine.cloudAt || 0; s.dirty = !!mine.dirty; ek = [...s.keys]; ep = [...s.paths]; }
+        const other = owner && owner !== s.uid, newer = cloud && cloud.at !== s.cloudAt; // someone else on this computer played last / another computer saved since
+        if (other) { const o = await stashGet(sid(owner, g.id)); if (o) { ek = ek.concat(o.keys || []); ep = ep.concat(o.paths || []); } d = mine ? mine.d : JSON.stringify({ ls: {}, fs: [] }); }
+        else if (mine && (mine.keys || []).some(k => map[k] && map[k] !== g.id)) d = mine.d; // another game used the same names
+        if (newer) {
+          const c = JSON.parse(cloud.d); let pick = 'there';
+          if (mine ? mine.dirty && mine.d !== cloud.d : !other && Object.keys(c.ls).some(k => { const v = localStorage.getItem(k); return v != null && v !== c.ls[k] && (!map[k] || map[k] === g.id); })) pick = await ask(mine && mine.at, cloud.at);
+          if (cur !== g) return false;
+          s.cloudAt = cloud.at; if (pick === 'there') { d = cloud.d; s.last = cloud.d; s.at = cloud.at; s.dirty = false; } else s.dirty = true;
+          Object.keys(c.ls).forEach(k => s.keys.add(k)); c.fs.forEach(x => s.paths.add(x[0]));
+        }
+        if (d) await apply(d, ek, ep);
+        if (d || newer) { const m = jget('hub-save-keys', {}); s.keys.forEach(k => { m[k] = g.id; }); jset('hub-save-keys', m); const own = jget('hub-save-owner', {}); own[g.id] = s.uid; jset('hub-save-owner', own); }
+        if (newer) await stashPut(s.id, { d: s.last, at: s.at, cloudAt: s.cloudAt, dirty: s.dirty, keys: [...s.keys], paths: [...s.paths] });
+      } catch (e) { console.warn('progress', e); }
+      if (s.noPush) s.off = true; // couldn't see the account copy, so never write over it this time
+      s.base = new Map(allKeys().map(k => [k, localStorage.getItem(k)])); s.fbase = new Map([...await fsAll()].map(([p, v]) => [p, v.t]));
+      if (cur !== g) return false;
+      S = s; let n = 0; s.timer = setInterval(() => { n++; if (S === s) one(s, n % 4 === 0); }, 30000); // here every 30 s, to the account every 2 minutes, only when something changed
+      return true;
+    }
+    function end() { // the game is gone from the page; give it a moment to finish its own saving first
+      if (asked) asked('there'); const s = S; say(''); if (!s) return; clearInterval(s.timer); s.on = false;
+      busy = busy.then(() => new Promise(r => setTimeout(r, 350))).then(() => save(s, true)).catch(e => console.warn('progress', e)).then(() => { if (S === s) S = null; return true; });
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && S && S.on) one(S, true); }); window.addEventListener('pagehide', () => { if (S && S.on) one(S, true); });
+    return { begin, end, done: ms => Promise.race([busy, new Promise(r => setTimeout(r, ms))]) };
+  })();
+
+  /* =================== player levels: only from time played, can't be bought =================== */
+  const Levels = (() => {
+    const at = l => 5 * l * (l - 1), of = sec => Math.max(1, Math.floor((1 + Math.sqrt(1 + 4 * Math.max(0, sec || 0) / 60 / 5)) / 2)); // minutes needed: 10, 30, 60, 100, 150…
+    const chip = c => c && c.playSec != null ? '<small class="lvl" title="Level ' + of(c.playSec) + '">Lv ' + of(c.playSec) + '</small>' : '';
+    const bar = document.createElement('div'); bar.className = 'lvl-bar'; bar.innerHTML = '<b></b><span class="st-bar"><i></i></span><small></small>';
+    document.getElementById('dropdownEmail').after(bar); document.getElementById('dashboardPill').addEventListener('click', () => paint());
+    function paint() { if (!currentProfile) return; const m = pst().playSec / 60, l = of(m * 60), a = at(l), b = at(l + 1); bar.querySelector('b').textContent = 'Level ' + l; bar.querySelector('i').style.width = Math.min(100, (m - a) / (b - a) * 100) + '%'; bar.querySelector('small').textContent = Math.floor((m - a) * 10).toLocaleString() + ' / ' + ((b - a) * 10).toLocaleString() + ' XP'; }
+    function check() { const p = currentProfile; if (!p) return; const l = of(pst().playSec), was = p.lvl; if (was === l) return; p.lvl = l; if (was && l > was) { achToast({ icon: String(l), name: 'Level ' + l }, 'Level up!'); persistProfile(); } paint(); }
+    return { of, chip, paint, check };
+  })();
+
+  /* =================== team goal: everyone's minutes add up, everyone gets the hat =================== */
+  const Team = (() => {
+    let total = 0, prev = 0, at = 0, cfg = null, sending = false; const DEF = { on: true, goal: 1000, hat: '' }, SKIP = ['head-b_hijab', 'head-yamulke']; // clothes with a religious meaning are never a random prize
+    const last = () => { const d = new Date(); d.setDate(d.getDate() - 7); return weekKey(d); };
+    const hats = () => SHOP_ITEMS.filter(i => i.category === 'head' && i.rarity !== 'hacker' && i.art);
+    const hatFor = k => { const h = hats(), c = cfg.hat && h.find(i => i.id === cfg.hat); if (c) return c; const l = h.filter(i => i.price >= 1600 && i.price <= 4200 && !SKIP.includes(i.id)).sort((a, b) => a.id < b.id ? -1 : 1), pool = l.length ? l : h; return pool[parseInt(hash36(k), 36) % pool.length]; };
+    async function read(k) { if (FB_ON) { const { db, F } = await fbInit(), d = await F.getDoc(F.doc(db, 'team', k)); return d.exists() ? d.data().min || 0 : 0; } return Number(localStorage.getItem('hub-team-' + k)) || 0; }
+    const mine = () => { const p = currentProfile, k = weekKey(); if (!p.team || p.team.k !== k) p.team = { k, sec: 0, sent: 0 }; return p.team; };
+    const tick = sec => { if (currentProfile) mine().sec += sec; };
+    async function flush(final) { // adds whole minutes; every 5 minutes, or when you close the game
+      if (!currentProfile || sending) return; const t = mine(), n = Math.min(20, Math.floor(t.sec / 60) - t.sent); if (n < (final ? 1 : 5)) return;
+      sending = true; t.sent += n;
+      try { if (FB_ON) { const { db, F } = await fbInit(); await F.setDoc(F.doc(db, 'team', t.k), { min: F.increment(n) }, { merge: true }); } else localStorage.setItem('hub-team-' + t.k, String(await read(t.k) + n)); total += n; persistProfile(); await claim(); }
+      catch (e) { t.sent -= n; console.warn('team', e); } sending = false;
+    }
+    async function claim() {
+      const p = currentProfile; if (!p || !cfg || !cfg.on) return;
+      for (const [k, n] of [[weekKey(), total], [last(), prev]]) {
+        if (n < cfg.goal || (p.teamGot || []).includes(k)) continue;
+        const h = hatFor(k), had = p.owned.includes(h.id); p.teamGot = [...(p.teamGot || []), k].slice(-12);
+        if (had) { p.coins += 500; syncCoinDisplays(); } else p.owned.push(h.id);
+        Bell.add({ kind: 'team', text: 'We hit the team goal! ' + (had ? 'You already have the ' + h.name + ', so you got 500 coins' : 'You got the ' + h.name + ' for free') }); achToast({ icon: 'svg:star', name: had ? '+500 coins' : h.name }, 'Team goal done!');
+      }
+    }
+    async function load(now) {
+      if (!currentProfile || (!now && Date.now() - at < 600000)) return; at = Date.now(); const p = currentProfile;
+      try { cfg = { ...DEF, ...((await Usage.getSettings()).team || {}) }; if (!cfg.on) return; [total, prev] = await Promise.all([read(weekKey()), (p.teamGot || []).includes(last()) ? 0 : read(last())]); if (currentProfile !== p) return;
+        if (!p.teamSeen) { const old = p.stats && p.stats.opens; p.teamSeen = 1; if (old) Bell.add({ kind: 'team', text: 'New: a team goal! Play together to win a free hat' }); else persistProfile(); }
+        await claim(); } catch (e) { console.warn('team', e); }
+    }
+    function paint() {
+      const on = cfg && cfg.on, k = weekKey(), h = cfg ? hatFor(k) : null, done = on && total >= cfg.goal, end = new Date(+k.slice(1, 5), +k.slice(5, 7) - 1, +k.slice(7, 9) + 7), days = Math.max(1, Math.ceil((end - Date.now()) / 864e5));
+      $('tmBody').hidden = !on; $('tmSub').textContent = !cfg ? 'Could not load the team goal. Try again in a minute.' : !on ? 'There\'s no team goal right now.' : done ? 'We did it! Everyone who signs in gets the hat.' : 'Everyone\'s play time adds up. If we make it, everybody gets this hat for free.';
+      if (on) { drawAvatar($('tmHat'), { head: h.id }); $('tmName').textContent = h.name; $('tmBar').style.width = Math.min(100, total / cfg.goal * 100) + '%'; $('tmNum').textContent = total.toLocaleString() + ' of ' + cfg.goal.toLocaleString() + ' minutes'; $('tmMine').textContent = 'You added ' + mine().sent.toLocaleString() + (mine().sent === 1 ? ' minute' : ' minutes') + '. ' + (days === 1 ? 'Last day!' : days + ' days left.'); }
+      $('tmAdmin').hidden = !isAdmin || !cfg;
+      if (isAdmin && cfg) { $('tmOn').checked = cfg.on; $('tmGoal').value = cfg.goal; $('tmPick').innerHTML = '<option value="">A new one each week</option>' + hats().sort((a, b) => a.name.localeCompare(b.name)).map(i => '<option value="' + esc(i.id) + '"' + (i.id === cfg.hat ? ' selected' : '') + '>' + esc(i.name) + '</option>').join(''); }
+    }
+    async function open() { $('tmMsg').textContent = ''; paint(); $('tmModal').classList.add('open'); await load(true); paint(); }
+    $('tmClose').addEventListener('click', () => $('tmModal').classList.remove('open'));
+    $('tmAdmin').addEventListener('submit', async e => { e.preventDefault(); const goal = Math.round(Number($('tmGoal').value)); if (!(goal >= 10)) { $('tmMsg').textContent = 'The goal has to be at least 10 minutes.'; return; }
+      $('tmSave').disabled = true; try { await Usage.setSettings({ team: { on: $('tmOn').checked, goal, hat: $('tmPick').value } }); await load(true); paint(); $('tmMsg').textContent = 'Saved.'; } catch (err) { $('tmMsg').textContent = 'Could not save: ' + err.message; } $('tmSave').disabled = false; });
+    return { tick, flush, load, open, hatFor };
+  })();
+
+  /* =================== "Updated" note on the game page =================== */
+  function paintNews(g) { const on = !!(g.verAt && g.news && Date.now() - g.verAt < 30 * 864e5); $('gpNews').hidden = !on; if (on) { $('gpNewsText').textContent = g.news; $('gpNewsAt').textContent = new Date(g.verAt).toLocaleDateString([], { month: 'long', day: 'numeric' }); } }
+
+  /* =================== game pictures: save them or send them to a friend =================== */
+  const Shots = (() => {
+    let pic = null, small = null, name = ''; const ok = d => typeof d === 'string' && d.length < 200000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d);
+    async function shrinkTo(src, W) { const i = new Image(); i.src = src; await i.decode(); let q = 0.7, w = Math.min(W, i.width), out; do { const c = document.createElement('canvas'); c.width = w; c.height = Math.max(1, Math.round(i.height * w / i.width)); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); q -= 0.12; if (q < 0.4) { w = Math.round(w * 0.75); q = 0.6; } } while (out.length > 90000 && w > 120); return out; }
+    async function take() {
+      if (!cur) return; const w = tab && !tab.closed ? tab : cover.hidden ? view.contentWindow : null; let f = null; try { f = w && w.__hubShot; } catch (e) {}
+      if (!f) { status('Start the game first, then take a picture.'); return; }
+      const b = $('gpShot'); b.disabled = true; status(''); let d = null; try { d = await f(); } catch (e) {} b.disabled = false; if (!cur) return;
+      if (!d) { status('This game can\'t be turned into a picture.'); return; }
+      pic = d; name = cur.name; $('shPic').src = d; $('shMsg').textContent = ''; $('shList').innerHTML = '<p class="ap-empty">Loading your friends…</p>'; $('shModal').classList.add('open');
+      try { small = await shrinkTo(d, 560); const ids = (await Friends.list()).slice(0, 50), ppl = (await Promise.all(ids.map(id => getPlayer(id).catch(() => null)))).filter(Boolean);
+        $('shList').innerHTML = ppl.length ? '<h3 class="ms-h">Send to a friend</h3>' + ppl.map(p => '<div class="fr-row"><b>' + esc(p.name) + '</b><span class="fr-btns"><button type="button" class="gp-btn primary" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '">Send</button></span></div>').join('') : '<p class="ap-empty">Add a friend to send pictures.</p>'; }
+      catch (e) { $('shList').innerHTML = '<p class="ap-empty">Could not load your friends.</p>'; }
+    }
+    $('gpShot').addEventListener('click', take);
+    $('shList').addEventListener('click', async e => { const b = e.target.closest('[data-id]'); if (!b || !small) return; b.disabled = true; b.textContent = 'Sending…'; try { await Chat.send(b.dataset.id, b.dataset.name, 'My ' + name + ' picture', small); b.textContent = 'Sent'; $('shMsg').textContent = ''; } catch (err) { b.disabled = false; b.textContent = 'Send'; $('shMsg').textContent = 'Could not send: ' + err.message; } });
+    $('shSave').addEventListener('click', async () => { if (pic) saveBlob(await (await fetch(pic)).blob(), (name.replace(/[^\w.\- ]+/g, '').trim() || 'game') + ' picture.jpg'); });
+    $('shClose').addEventListener('click', () => { $('shModal').classList.remove('open'); pic = small = null; $('shPic').removeAttribute('src'); });
+    return { ok };
+  })();
+
   /* =================== gift coins (with tax) =================== */
   const GIFT = { tax: 0.10, min: 10, perDay: 5000 };
   const Gifts = (() => {
@@ -6627,6 +6919,7 @@ const HUB_CONFIG = {
     ddUndo: 'M9 5v4h5a6 6 0 0 1 0 12H8v-2h6a4 4 0 0 0 0-8H9v4L3 10z', ddLimit: 'M12 4a9 9 0 0 0-9 9c0 2.200.8 4.300 2.200 6h13.600A9 9 0 0 0 12 4zm4.600 4.800-3.200 5.200a1.800 1.800 0 1 1-1.600-1z',
     ddSkins: 'M8 3a4 4 0 0 0 8 0l6 4-2.500 4.500L17 10v11H7V10l-2.500 1.500L2 7z',
     ddSoon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 4h2v5.600l3.700 3.700-1.400 1.400L11 12.400z', ddThemes: 'M12 2C6.500 2 2 6.500 2 12s4.500 10 10 10c1 0 1.800-.8 1.800-1.800 0-.5-.2-.9-.5-1.200-.3-.3-.4-.7-.4-1.100 0-1 .8-1.700 1.700-1.700h2.200A5.200 5.200 0 0 0 22 11c0-5-4.500-9-10-9zM6.500 12a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3-4a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm5 0a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3zm3 4a1.500 1.500 0 1 1 0-3 1.500 1.500 0 0 1 0 3z',
+    ddTeam: 'M4 2h2v2h13l-3 4.500 3 4.500H6v9H4z',
     ddTour: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5.500 4.500-3.300 7.700-7.700 3.300 3.300-7.700z', ddCheck: 'M12 2l8 3v6c0 5-3.400 9.300-8 11-4.600-1.700-8-6-8-11V5zm-1.200 13.500 6-6-1.500-1.500-4.500 4.500-2-2-1.500 1.500z',
     ddMobile: 'M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zm0 3v13h10v-13z', ddStore: 'M4 4h16v6H4zm0 8h16v8H4zm3 3v2h3v-2zM7 6.200v1.600h3V6.200z', ddVote: 'M6 3h12v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 15v3h4v3H7v-3h4v-3a5 5 0 0 1-3.700-3H7a4 4 0 0 1-4-4V5h3zM5 7v1a2 2 0 0 0 1 1.700V7zm14 0h-1v2.700A2 2 0 0 0 19 8z', ddLeaderboard: 'M4 20V11h4.500v9zm5.750 0V4h4.500v16zM15.500 20v-6H20v6z', ddLoadBk: 'M12 3l5.700 5.700-1.400 1.400L13 6.800V16h-2V6.800L7.700 10.100 6.300 8.700zM4 15h2v4h12v-4h2v6H4z', ddBackup: 'M11 3h2v9.200l3.300-3.300 1.400 1.400L12 16l-5.700-5.700 1.400-1.400 3.300 3.300zM4 15h2v4h12v-4h2v6H4z',
     ddSiteStats: 'M3 18l6-7 4 4 6-8 2 1.500L13.200 18 9 13.900 4.500 19.300z', ddAllChats: 'M4 4h16v12H9l-5 4zm3 4v2h10V8zm0 3.500v2h7v-2z', ddAnnounce: 'M3 10v4h3l5 4V6L6 10zm13.500 2A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4z', ddHelpers: 'M12 2l8 3v6c0 5-3.400 9-8 11-4.600-2-8-6-8-11V5zm-1 12.500 5.500-5.500-1.400-1.400L11 11.700 9 9.700l-1.400 1.400z',
@@ -6691,6 +6984,10 @@ const HUB_CONFIG = {
       let t = 0;
       r.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { apply(r.value); try { localStorage.setItem('hub-cursor-size', r.value); } catch (e) {} }, 60); });
       ['pointerdown', 'click'].forEach(ev => row.addEventListener(ev, e => e.stopPropagation()));
+      const r3 = document.createElement('label'); r3.className = 'settings-row';
+      r3.innerHTML = '<span>Smooth full screen<small class="set-note">Less lag, but a little blurrier</small></span><span class="switch"><input type="checkbox" id="smoothToggle"><span class="slider"></span></span>';
+      panel.appendChild(r3); const c3 = r3.querySelector('input'); c3.checked = smoothFs(); r3.addEventListener('click', e => e.stopPropagation());
+      c3.addEventListener('change', () => { try { localStorage.setItem('hub-smooth-fs', c3.checked ? '1' : '0'); } catch (e) {} });
     }
     return { apply };
   })();
