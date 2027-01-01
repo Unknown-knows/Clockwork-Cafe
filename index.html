@@ -1812,6 +1812,24 @@
   .food-shelf { z-index:6; } .food-shelf.can-drag { touch-action:none; } .food-shelf.can-drag canvas { cursor:grab; } .food-shelf.moving { z-index:30; } .food-shelf.moving canvas { cursor:grabbing; }
   .sh-right { flex:1; min-width:0; display:grid; gap:12px; } .sh-kinds { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; padding:3px; } .sh-kinds button { border:2px solid transparent; border-radius:10px; background:#fffbe8; padding:5px; cursor:pointer; display:block; } .sh-kinds canvas { display:block; width:100%; image-rendering:pixelated; } .sh-kinds button:hover { background:#fff3cf; } .sh-kinds button.on { border-color:var(--caramel); box-shadow:0 0 0 2px var(--caramel); } @media (max-width:640px) { .sh-kinds { grid-template-columns:repeat(3,1fr); } }
   .sh-right { align-content:start; } .sh-find { width:100%; box-sizing:border-box; padding:9px 13px; border-radius:10px; border:1px solid rgba(243,230,211,.25); background:rgba(243,230,211,.08); color:inherit; font:600 13px Inter,sans-serif; } .sh-find::placeholder { color:inherit; opacity:.6; } .sh-find:focus-visible { outline:2px solid var(--caramel); } .sh-foods button[hidden] { display:none; } #shNone { margin:0; font:600 13px Inter,sans-serif; opacity:.8; }
+  #ssBody .ms-tiles { grid-template-columns:repeat(5,1fr); } @media (max-width:640px) { #ssBody .ms-tiles { grid-template-columns:repeat(2,1fr); } }
+  /* ===== pixel windows: a wooden frame, one even brown inside, one lighter brown for every box ===== */
+  .hub-modal:not(:where(#setModal)) .hub-card { --roast:#5a3a26; --roast-deep:#704a31; --roast-card:#8f6342; --wood:#e3bd90; --foam:#f3d9b6; border:18px solid #c98a55; border-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAABo0lEQVR4Xu2cPU7DQBBGbaCkQYpA1HAFcgcuAAX3oKFJQ0PPCRBIUCGl4AJUyQ0QLUIgSnoQBdFE8mh/vo1Y4/c6x07itd63Y428bhvD/mjzy24PleePz/Z37GtDvQixcIECtDZWs9uz0PGDYHx8vhgnBgXgAgXY8PZv7a137prdzUO/WTXjo4PO87uc3Hd+jkFETMONmOXp8cFsjrL/8fXtPfu7lt2d7SK/szyubogYEdNwI7ZcrfJjtYpoKPjjeqGK5cAcFCCqinmcXNjqVi/Xp4fZJ4dBVDENKWIW24WrgVLdUSJGxDQwCIM0MAiDNDAIgzSibhRtJ7BUN++vSB0LESNiGhiEQRoYhEEaGIRBGhiEQRoYhEEaGIRBGhiEQRoYFCCqo9j3LqIldSwYxBykgUEYpIFBGKSBQRikEXWjGEOpZwJrg4gRMQ0pYsoT7H2BiBExDTdi3upgZdVzDUsyvXHNJ6wXy4I5KEBUFSu16jm1m7dqWPVcACKWErGbq2no+KZxVgf3Ba9aeWAQN4oai5eZ/fBfWxap8JK3BJiDAnwDJrpCrR+p26kAAAAASUVORK5CYII=") 18 repeat; border-radius:0; padding:20px 22px; background:#5a3a26; background-clip:padding-box; box-shadow:none; filter:drop-shadow(0 10px 0 rgba(20,10,5,.35)); scrollbar-color:#c98a55 transparent; }
+  .hub-modal:not(:where(#setModal)) .hub-card h2 { color:#ffe9c9; text-shadow:3px 3px 0 #2a170d; } .hub-modal:not(:where(#setModal)) .hub-card .ms-h { color:#ffe08a; text-shadow:2px 2px 0 #2a170d; } .hub-modal:not(:where(#setModal)) .hub-card > p { color:var(--foam); }
+  .hub-modal:not(:where(#setModal)) .hub-card #settingsPanel .settings-row,.hub-modal:not(:where(#setModal)) .hub-card .ach,.hub-modal:not(:where(#setModal)) .hub-card .ap-item,.hub-modal:not(:where(#setModal)) .hub-card .bell-item,.hub-modal:not(:where(#setModal)) .hub-card .cd-in,.hub-modal:not(:where(#setModal)) .hub-card .ch-form input,.hub-modal:not(:where(#setModal)) .hub-card .ch-list,.hub-modal:not(:where(#setModal)) .hub-card .ch-msg,.hub-modal:not(:where(#setModal)) .hub-card .ck-row,.hub-modal:not(:where(#setModal)) .hub-card .cm textarea,.hub-modal:not(:where(#setModal)) .hub-card .coin-help-big,.hub-modal:not(:where(#setModal)) .hub-card .fr-add input,.hub-modal:not(:where(#setModal)) .hub-card .fr-code,.hub-modal:not(:where(#setModal)) .hub-card .fr-row,.hub-modal:not(:where(#setModal)) .hub-card .gf-quick button,.hub-modal:not(:where(#setModal)) .hub-card .gw-card,.hub-modal:not(:where(#setModal)) .hub-card .gw-pic,.hub-modal:not(:where(#setModal)) .hub-card .hub-check,.hub-modal:not(:where(#setModal)) .hub-card .hub-drop,.hub-modal:not(:where(#setModal)) .hub-card .hub-field input[type=number],.hub-modal:not(:where(#setModal)) .hub-card .hub-field input[type=text],.hub-modal:not(:where(#setModal)) .hub-card .hub-field select,.hub-modal:not(:where(#setModal)) .hub-card .hub-field textarea,.hub-modal:not(:where(#setModal)) .hub-card .hub-picprev,.hub-modal:not(:where(#setModal)) .hub-card .hub-progress,.hub-modal:not(:where(#setModal)) .hub-card .item-card,.hub-modal:not(:where(#setModal)) .hub-card .lb-list li,.hub-modal:not(:where(#setModal)) .hub-card .lb-tabs,.hub-modal:not(:where(#setModal)) .hub-card .live-pic,.hub-modal:not(:where(#setModal)) .hub-card .mini-card,.hub-modal:not(:where(#setModal)) .hub-card .ms-tile,.hub-modal:not(:where(#setModal)) .hub-card .ms-top li,.hub-modal:not(:where(#setModal)) .hub-card .rp-choices label,.hub-modal:not(:where(#setModal)) .hub-card .rs-row,.hub-modal:not(:where(#setModal)) .hub-card .sale-row input,.hub-modal:not(:where(#setModal)) .hub-card .seg,.hub-modal:not(:where(#setModal)) .hub-card .song,.hub-modal:not(:where(#setModal)) .hub-card .sv-opt,.hub-modal:not(:where(#setModal)) .hub-card .th-card,.hub-modal:not(:where(#setModal)) .hub-card .tm-body,.hub-modal:not(:where(#setModal)) .hub-card body.dark #settingsPanel .settings-row { border-radius:0; }
+  .hub-modal:not(:where(#setModal)) .hub-card .card-edit:hover,.hub-modal:not(:where(#setModal)) .hub-card .cat-chip.on,.hub-modal:not(:where(#setModal)) .hub-card .gw-card .gw-pick,.hub-modal:not(:where(#setModal)) .hub-card .lb-tab.on,.hub-modal:not(:where(#setModal)) .hub-card .seg button.on,.hub-modal:not(:where(#setModal)) .hub-card .soon-btn { color:#2a170d; }
+  .hub-modal:not(:where(#setModal)) .hub-card .gp-btn { background:#9a6641; border:0; border-radius:0; box-shadow:0 -3px 0 #2a170d,0 3px 0 #2a170d,-3px 0 0 #2a170d,3px 0 0 #2a170d,inset 0 3px 0 #c08a5c,inset 0 -4px 0 #744a2d; margin:3px; color:#fff; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn:hover { background:#aa7449; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn.primary { background:#5f8a47; border:0; border-radius:0; box-shadow:0 -3px 0 #2a170d,0 3px 0 #2a170d,-3px 0 0 #2a170d,3px 0 0 #2a170d,inset 0 3px 0 #93bd73,inset 0 -4px 0 #42662f; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn.primary:hover { background:#6b9951; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn.danger { background:#a8402f; border:0; border-radius:0; box-shadow:0 -3px 0 #2a170d,0 3px 0 #2a170d,-3px 0 0 #2a170d,3px 0 0 #2a170d,inset 0 3px 0 #d8705a,inset 0 -4px 0 #7a2a1f; color:#fff; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn.danger:hover { background:#b94c39; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn:active { transform:translateY(2px); }
+  .hub-modal:not(:where(#setModal)) .hub-x { background:#c04a38; border:0; border-radius:0; box-shadow:0 -3px 0 #2a170d,0 3px 0 #2a170d,-3px 0 0 #2a170d,3px 0 0 #2a170d,inset 0 3px 0 #ea8068,inset 0 -4px 0 #8f2f22; color:#fff; margin:3px 3px 0 8px; width:34px; height:34px; } .hub-modal:not(:where(#setModal)) .hub-x:hover { background:#d25845; color:#fff; transform:none; }
+  .hub-modal:not(:where(#setModal)) .hub-card :is(.gp-btn, .hub-x, .seg button, .lb-tab):focus-visible { outline:3px solid #ffe08a; outline-offset:3px; }
+  .hub-modal:not(:where(#setModal)) .hub-card :is(input[type=text], input[type=number], input[type=search], input[type=datetime-local], input[type=email], input[type=password], textarea, select) { background:#fff0d2; color:#2a170d; border:3px solid #2a170d; border-radius:0; } .hub-modal:not(:where(#setModal)) .hub-card :is(input, textarea)::placeholder { color:#8a6a50; opacity:1; } .hub-modal:not(:where(#setModal)) .hub-card :is(input, textarea, select):focus { outline:none; border-color:#ffb84d; }
+  .hub-modal:not(:where(#setModal)) .hub-card :is(.seg, .seg button, .lb-tabs, .lb-tab) { border-radius:0; } .hub-modal:not(:where(#setModal)) .hub-card .ss-table td { border-top:3px solid var(--roast-deep); } .hub-modal:not(:where(#setModal)) .hub-card .ss-bar { height:5px; border-radius:0; bottom:0; }
+  .hub-modal:not(:where(#setModal)) .hub-card :is(.sh-kinds button, .sh-foods button, #shCv) { border-radius:0; } .hub-modal:not(:where(#setModal)) .hub-card .sh-foods button { background:var(--roast-deep); } .hub-modal:not(:where(#setModal)) .hub-card .sh-foods button:hover { background:var(--roast-card); } .hub-modal:not(:where(#setModal)) .hub-card .sh-foods button.on { background:#ffe08a; }
+  .hub-modal:not(:where(#setModal)) .hub-card :is(.nc-card, .th-card *, .gw-card *, .sh-pic, .sh-find, .gal, .gal svg, .mv) { border-radius:0; }
+  .hub-modal:not(:where(#setModal)) .hub-card .hub-actions { gap:12px; } .hub-modal:not(:where(#setModal)) .hub-card .gp-btn:disabled { opacity:1; color:#cfae8c; background:#7d5537; }
+  .hub-modal:not(:where(#setModal)) .hub-card h2 { margin-bottom:6px; } .hub-modal:not(:where(#setModal)) .hub-card h2:not(:has(+ p)) { margin-bottom:14px; } .hub-modal:not(:where(#setModal)) .hub-card .hub-x { margin:0 3px 6px 8px; } .hub-modal:not(:where(#setModal)) .chat-card .hub-x { margin:3px 3px -40px 0; }
+  .hub-modal:not(:where(#setModal)) .hub-card .ach:not(.got) { opacity:1; filter:none; background:var(--roast-deep); } .hub-modal:not(:where(#setModal)) .hub-card .ach:not(.got) > * { opacity:.6; }
+  .hub-modal:not(:where(#setModal)) .hub-card .lb-list li::before { border-radius:0; } .hub-modal:not(:where(#setModal)) .hub-card :is(.gal, .mv) { background:var(--roast-deep); } .hub-modal:not(:where(#setModal)) .hub-card :is(.gal, .mv):hover { background:#7d5537; } .hub-modal:not(:where(#setModal)) .hub-card .mv span { background:var(--roast-card); } .hub-modal:not(:where(#setModal)) .hub-card .mv.shelf span { background:#fffbe8; }
+  @media (max-width:560px) { .hub-modal:not(:where(#setModal)) { padding:8px; } .hub-modal:not(:where(#setModal)) .hub-card { border-width:12px; padding:16px 12px; } }
 </style>
 </head>
 <body>
@@ -2299,9 +2317,9 @@
       <div class="hub-actions"><button type="button" class="gp-btn" id="kyClear" hidden>Clear all</button><button type="button" class="gp-btn" id="kyClose">Close</button><button type="button" class="gp-btn primary" id="kyAdd">Change a key</button></div></div>
   </div>
 
-  <div class="hub-modal" id="shModal" role="dialog" aria-modal="true" aria-labelledby="shTitle">
-    <div class="hub-card"><h2 id="shTitle">Your picture</h2><img class="sh-pic" id="shPic" alt="Picture of your game"><div class="sh-list" id="shList"></div><p class="rs-msg" id="shMsg" role="status"></p>
-      <div class="hub-actions"><button type="button" class="gp-btn" id="shClose">Close</button><button type="button" class="gp-btn primary" id="shSave">Save picture</button></div></div>
+  <div class="hub-modal" id="spModal" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+    <div class="hub-card"><h2 id="spTitle">Your picture</h2><img class="sh-pic" id="shPic" alt="Picture of your game"><div class="sh-list" id="shList"></div><p class="rs-msg" id="spMsg" role="status"></p>
+      <div class="hub-actions"><button type="button" class="gp-btn" id="spClose">Close</button><button type="button" class="gp-btn primary" id="spSave">Save picture</button></div></div>
   </div>
 
   <svg id="gxFilters" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
@@ -5646,7 +5664,7 @@ const HUB_CONFIG = {
     const { db, F } = await fbInit();
     const email = (user.email || '').toLowerCase();
     const snap = await F.getDoc(F.doc(db, 'players', user.uid));
-    let profile = snap.exists() ? snap.data() : null;
+    let profile = snap.exists() ? snap.data() : null; Vault.seen(profile);
     if (!profile) {
       let local = null; try { local = JSON.parse(localStorage.getItem('player-profile:' + email)); } catch (e) {}
       profile = local || { name: (user.displayName || email.split('@')[0]).slice(0, 24), email, coins: 0 };
@@ -5655,14 +5673,28 @@ const HUB_CONFIG = {
     try { localStorage.setItem('player-profile:' + email, JSON.stringify(profile)); localStorage.setItem('player-profile:active', email); } catch (e) {}
     return profile;
   }
+  // Coins can't be made up: Firebase keeps an allowance for every player (cb). It holds 20,000 and fills by 200 a minute, which is
+  // faster than anyone can earn. Every save pays for its new coins out of it, and the rules check the same math (firestore.rules)
+  const Vault = (() => {
+    const CAP = 20000, MS = 300; let v = null; // v = what Firebase has right now
+    const seen = d => { v = d ? { there: true, coins: Number(d.coins) || 0, cb: d.ct && d.ct.toMillis ? Number(d.cb) || 0 : CAP, at: d.ct && d.ct.toMillis ? d.ct.toMillis() : Date.now(), lc: d.lc || '' } : { there: false, coins: 0, cb: CAP, at: Date.now(), lc: '' }; };
+    const room = () => (v ? Math.floor(Math.min(CAP, v.cb + Math.max(0, Date.now() - v.at - 1000) / MS)) : 0);
+    async function look() { const { db, F, auth } = fb, d = await F.getDoc(F.doc(db, 'players', auth.currentUser.uid)); seen(d.exists() ? d.data() : null); }
+    function pack(p, have, bonus) { const { savedAt, ...data } = p, want = Math.max(0, Math.floor(Number(p.coins) || 0)), base = v.coins + bonus, coins = realAdmin ? want : Math.min(want, Math.floor(base + have)); return { ...data, coins, cb: realAdmin ? CAP : Math.max(0, Math.floor(have - Math.max(0, coins - base))), ct: fb.F.serverTimestamp() }; }
+    const wrote = d => { v = { there: true, coins: d.coins, cb: d.cb, at: Date.now(), lc: d.lc || '' }; };
+    // gives back how many coins were really saved. Too many at once? The rest goes in with a later save
+    async function save(p) { const { db, F, auth } = fb, ref = F.doc(db, 'players', auth.currentUser.uid);
+      for (let n = 0; ; n++) { if (!v || n) await look(); const d = pack(p, n ? v.cb : room(), 0); try { await F.setDoc(ref, d); wrote(d); return d.coins; } catch (e) { if (n || e.code !== 'permission-denied') throw e; } } }
+    return { CAP, seen, saved: () => v.cb, coins: () => (v ? v.coins : 0), room, look, save, pack, wrote, get there() { return !!(v && v.there); }, forget() { v = null; } };
+  })();
   let saveTimer = null, pending = null;
   function saveRemote(profile) {
     if (!FB_ON || !fb || !fb.auth.currentUser) return;
     pending = profile; clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
-      const p = pending; pending = null;
-      try { const { db, F, auth } = fb; const { savedAt, ...data } = p; await F.setDoc(F.doc(db, 'players', auth.currentUser.uid), data); } catch (e) { console.warn('cloud save failed', e); }
-      try { const { db, F, auth } = fb; await F.setDoc(F.doc(db, 'leaderboard', auth.currentUser.uid), lbDoc(p)); } catch (e) { console.warn('leaderboard save failed', e); }
+      const p = pending; pending = null; let saved = null;
+      try { saved = await Vault.save(p); } catch (e) { console.warn('cloud save failed', e); }
+      try { const { db, F, auth } = fb; await F.setDoc(F.doc(db, 'leaderboard', auth.currentUser.uid), lbDoc(saved == null ? p : { ...p, coins: saved })); } catch (e) { console.warn('leaderboard save failed', e); }
     }, 800);
   }
   function onSignedIn(profile) {
@@ -5834,7 +5866,7 @@ const HUB_CONFIG = {
     const p = currentProfile; if (!p) return;
     if (!p.lastBonus && !(p.stats && p.stats.opens)) p.tourDue = true; // brand new player: show them around
     const today = new Date().toDateString();
-    countDay();
+    countDay(); setTimeout(() => Visits.add(), 3000);
     if (p.lastBonus === today) { checkAch(); return; }
     p.lastBonus = today; p.coins = (p.coins || 0) + DAILY_BONUS; pst().coinsEarned += DAILY_BONUS;
     syncCoinDisplays(); persistProfile();
@@ -6141,17 +6173,21 @@ const HUB_CONFIG = {
   $('msClose').addEventListener('click', () => $('msModal').classList.remove('open'));
 
   /* =================== site stats (admin) =================== */
+  // every time somebody comes in. A refresh doesn't count again, and neither do you. Uses the stats rules that are already there
+  const Visits = { async add() { if (realAdmin || !currentProfile) return; try { if (sessionStorage.getItem('hub-visit')) return; sessionStorage.setItem('hub-visit', '1'); } catch (e) { return; } try { if (FB_ON) { const { db, F } = await fbInit(); await F.setDoc(F.doc(db, 'stats', 'visits'), { opens: F.increment(1) }, { merge: true }); } else localStorage.setItem('hub-visits', (+localStorage.getItem('hub-visits') || 0) + 1); } catch (e) { console.warn('visits', e); } },
+    async get() { if (!FB_ON) return +localStorage.getItem('hub-visits') || 0; const { db, F } = await fbInit(), d = await F.getDoc(F.doc(db, 'stats', 'visits')); return d.exists() ? d.data().opens || 0 : 0; } };
   async function openSiteStats() {
     $('ssBody').innerHTML = '<p class="ap-empty">Loading…</p>'; $('ssModal').classList.add('open');
-    let players = 0, use = { bytes: 0, opens: 0 };
+    let players = 0, visits = 0, use = { bytes: 0, opens: 0 };
+    try { visits = await Visits.get(); } catch (e) {}
     try { statsMap = await Stats.all(); } catch (e) {}
-    try { players = FB_ON ? (await F_count('leaderboard')) : (await lbTop(1e6)).length; } catch (e) {}
+    try { players = FB_ON ? (await F_count('players')) : (await lbTop(1e6)).length; } catch (e) {}
     try { use = await Usage.get(); } catch (e) {}
     const rows = games.map(g => { const st = statsMap[g.id] || {}; const v = (st.up || 0) + (st.down || 0); return { g, plays: st.plays || 0, time: st.time || 0, like: v ? Math.round((st.up || 0) / v * 100) : null }; })
       .sort((a, b) => b.plays - a.plays || b.time - a.time);
     const totPlays = rows.reduce((n, r) => n + r.plays, 0), totTime = rows.reduce((n, r) => n + r.time, 0), maxP = Math.max(1, ...rows.map(r => r.plays));
     $('ssBody').innerHTML =
-      '<div class="ms-tiles">' + tile('Players', fmtN(players)) + tile('Total plays', fmtN(totPlays)) + tile('Total play time', fmtTime(totTime)) + tile('Loaded this month', fmtGB(use.bytes)) + '</div>' +
+      '<div class="ms-tiles">' + tile('Different people', fmtN(players)) + tile('Total visits', fmtN(visits)) + tile('Total plays', fmtN(totPlays)) + tile('Total play time', fmtTime(totTime)) + tile('Loaded this month', fmtGB(use.bytes)) + '</div>' +
       '<h3 class="ms-h">Games <span>by plays</span></h3>' +
       (rows.length ? '<table class="ss-table"><thead><tr><th>Game</th><th>Plays</th><th>Play time</th><th>Likes</th><th>Size</th></tr></thead><tbody>' +
         rows.map(r => '<tr><td><b>' + esc(r.g.name) + '</b>' + (isGotd(r.g) ? ' <span class="ss-gotd">today 2×</span>' : '') + '<i class="ss-bar" style="width:' + Math.round(r.plays / maxP * 100) + '%"></i></td><td>' + fmtN(r.plays) + '</td><td>' + fmtTime(r.time) + '</td><td>' + (r.like == null ? '–' : r.like + '%') + '</td><td>' + esc(fmtSize(r.g).replace('Link game · ', 'link · ')) + '</td></tr>').join('') +
@@ -6925,7 +6961,7 @@ const HUB_CONFIG = {
       }
     }
     async function putPlayer(p) {
-      const { id, ...data } = p;
+      const { id, ct, cb, ...data } = p;
       if (FB_ON) { const { db, F } = await fbInit(), r = F.doc(db, 'players', id); if (!(await F.getDoc(r)).exists()) await F.setDoc(r, data); }
       else if (!localStorage.getItem('player-profile:' + id)) localStorage.setItem('player-profile:' + id, JSON.stringify(data));
     }
@@ -7447,15 +7483,15 @@ const HUB_CONFIG = {
       if (!f) { status('Start the game first, then take a picture.'); return; }
       const b = $('gpShot'); b.disabled = true; status(''); let d = null; try { d = await f(); } catch (e) {} b.disabled = false; if (!cur) return;
       if (!d) { status('This game can\'t be turned into a picture.'); return; }
-      pic = d; name = cur.name; $('shPic').src = d; $('shMsg').textContent = ''; $('shList').innerHTML = '<p class="ap-empty">Loading your friends…</p>'; $('shModal').classList.add('open');
+      pic = d; name = cur.name; $('shPic').src = d; $('spMsg').textContent = ''; $('shList').innerHTML = '<p class="ap-empty">Loading your friends…</p>'; $('spModal').classList.add('open');
       try { small = await shrinkTo(d, 560); const ids = (await Friends.list()).slice(0, 50), ppl = (await Promise.all(ids.map(id => getPlayer(id).catch(() => null)))).filter(Boolean);
         $('shList').innerHTML = ppl.length ? '<h3 class="ms-h">Send to a friend</h3>' + ppl.map(p => '<div class="fr-row"><b>' + esc(p.name) + '</b><span class="fr-btns"><button type="button" class="gp-btn primary" data-id="' + esc(p.id) + '" data-name="' + esc(p.name) + '">Send</button></span></div>').join('') : '<p class="ap-empty">Add a friend to send pictures.</p>'; }
       catch (e) { $('shList').innerHTML = '<p class="ap-empty">Could not load your friends.</p>'; }
     }
     $('gpShot').addEventListener('click', take);
-    $('shList').addEventListener('click', async e => { const b = e.target.closest('[data-id]'); if (!b || !small) return; b.disabled = true; b.textContent = 'Sending…'; try { await Chat.send(b.dataset.id, b.dataset.name, 'My ' + name + ' picture', small); b.textContent = 'Sent'; $('shMsg').textContent = ''; } catch (err) { b.disabled = false; b.textContent = 'Send'; $('shMsg').textContent = 'Could not send: ' + err.message; } });
-    $('shSave').addEventListener('click', async () => { if (pic) saveBlob(await (await fetch(pic)).blob(), (name.replace(/[^\w.\- ]+/g, '').trim() || 'game') + ' picture.jpg'); });
-    $('shClose').addEventListener('click', () => { $('shModal').classList.remove('open'); pic = small = null; $('shPic').removeAttribute('src'); });
+    $('shList').addEventListener('click', async e => { const b = e.target.closest('[data-id]'); if (!b || !small) return; b.disabled = true; b.textContent = 'Sending…'; try { await Chat.send(b.dataset.id, b.dataset.name, 'My ' + name + ' picture', small); b.textContent = 'Sent'; $('spMsg').textContent = ''; } catch (err) { b.disabled = false; b.textContent = 'Send'; $('spMsg').textContent = 'Could not send: ' + err.message; } });
+    $('spSave').addEventListener('click', async () => { if (pic) saveBlob(await (await fetch(pic)).blob(), (name.replace(/[^\w.\- ]+/g, '').trim() || 'game') + ' picture.jpg'); });
+    $('spClose').addEventListener('click', () => { $('spModal').classList.remove('open'); pic = small = null; $('shPic').removeAttribute('src'); });
     return { ok };
   })();
 
@@ -8964,12 +9000,13 @@ const DBODY = ['....KKKKKK...', '..KKNNNNNNKK.', '.KNNNNNNNCCCK', '.KNNNNNNCCCCK
       if (!c) { if (++bad >= 5) { bad = 0; wait = Date.now() + 60000; } stop('That code doesn\'t work. Check the spelling.'); }
       if (mine) stop('You already used this code.');
       if (over(c)) stop(over(c) === 'time' ? 'This code has ended.' : 'This code is all used up.');
-      // mark it used first (both writes or none), so nobody gets it twice
-      if (FB_ON) { const { db, F } = fbx, w = F.writeBatch(db); w.set(F.doc(db, 'codes', k, 'by', me), { at: Date.now() }); w.update(F.doc(db, 'codes', k), { used: F.increment(1) }); await w.commit(); }
+      let coins = Math.max(0, Math.floor(c.coins || 0)); const it = item(c.item), had = it && p.owned.includes(it.id), got = [], codes = [...(p.codes || []), k].slice(-200), stats = pst(); if (had) coins += 500;
+      // all in one go or not at all: the code is marked used and the prize is saved, so nobody gets it twice
+      if (FB_ON) { const { db, F } = fbx; await Vault.look(); if (!Vault.there) await Vault.save(p); await Vault.look(); const w = F.writeBatch(db), d = Vault.pack({ ...p, codes, lc: k, coins: p.coins + coins, owned: it && !had ? [...p.owned, it.id] : p.owned, equipped: Object.fromEntries(Object.entries(p.equipped || {}).map(([a, id]) => [a, id && (p.owned.includes(id) || UNLOCK_ALL) ? id : null])), stats: { ...stats, coinsEarned: (stats.coinsEarned || 0) + coins } }, Math.floor(Vault.saved()), coins);
+        w.set(F.doc(db, 'codes', k, 'by', me), { at: Date.now() }); w.update(F.doc(db, 'codes', k), { used: F.increment(1) }); w.set(F.doc(db, 'players', me), d); await w.commit(); Vault.wrote(d); }
       else { const a = L.get(); a[k].used = (a[k].used || 0) + 1; a[k].by = [...(a[k].by || []), me]; L.set(a); }
-      bad = 0; p.codes = [...(p.codes || []), k].slice(-200);
-      let coins = Math.max(0, Math.floor(c.coins || 0)); const it = item(c.item), had = it && p.owned.includes(it.id), got = [];
-      if (it && !had) { p.owned.push(it.id); got.push('the ' + it.name); } if (had) coins += 500;
+      bad = 0; p.codes = codes; p.lc = k;
+      if (it && !had) { p.owned.push(it.id); got.push('the ' + it.name); }
       if (coins) { p.coins += coins; pst().coinsEarned += coins; got.unshift(coins.toLocaleString() + ' coins'); }
       syncCoinDisplays(); persistProfile(); checkAch(); if (window.renderGridShop) window.renderGridShop();
       return 'You got ' + got.join(' and ') + '!' + (had ? ' (You already have the ' + it.name + ', so you got 500 coins for it.)' : '');
@@ -9037,7 +9074,7 @@ const DBODY = ['....KKKKKK...', '..KKNNNNNNKK.', '.KNNNNNNNCCCK', '.KNNNNNNCCCCK
         if (FB_ON) {
           const { db, F } = await fbInit();
           const q = await F.getDocs(F.query(F.collection(db, 'gifts'), F.where('to', '==', me)));
-          for (const d of q.docs) { try { await F.deleteDoc(d.ref); mine.push(d.data()); } catch (e) {} } // delete first: a gift only counts once
+          let fits = realAdmin ? Infinity : Vault.room() - Math.max(0, currentProfile.coins - Vault.coins()); for (const d of q.docs) { const n = Number(d.data().amount) || 0; if (n > fits) continue; fits -= n; try { await F.deleteDoc(d.ref); mine.push(d.data()); } catch (e) {} } // delete first: a gift only counts once. Too many at once? The rest waits a bit
         } else {
           const all = L.get('hub-gifts') || []; mine = all.filter(g => g.to === me); L.set('hub-gifts', all.filter(g => g.to !== me));
         }
